@@ -1,0 +1,437 @@
+#!/usr/bin/env python3
+"""Story tags for The 24 and the "24 Tags" page (/the-24/tags/).
+
+Reads every edition under site/the-24/<date>/. For each story it reads the headline and the
+<p class="tags"> hashtags under it, gives the headline an anchor id, turns each hashtag into a
+link to its topic, and rebuilds the searchable index. A story published without a hashtag line
+gets tags from its headline and kicker (kept on the heading as data-tags). Idempotent.
+College programs are split by level: a program tag on an NCAAW story files under "NCAAW programs"
+(topic "UConn · NCAAW", link #uconn-ncaaw) and on an NCAAM story under "NCAAM programs". The level comes
+from the kicker, then the story's #NCAAW/#NCAAM tags, then women's-only hashtags (#UConnWBB, #LadyVols),
+then "program_levels" overrides in tags.json (keyed "YYYY-MM-DD|Headline"). A program the builder can't place
+is listed under "NCAA programs · level not set" and printed as a warning.
+Also writes /the-24/tags/programs.json (program -> NCAAW/NCAAM story lists) for the 4PN team pages.
+Topic names and hashtag aliases live in tools/tags.json. A hashtag that isn't listed there
+still shows up, under "More topics".
+
+Usage:  python3 -I tools/build_tags.py.txt --site site
+publish_edition.py.txt calls build() after it writes a new edition.
+"""
+import argparse, datetime, glob, html, json, os, re, sys, unicodedata
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+E = html.escape
+URL = "/the-24/tags/"
+LEVEL = "Level"
+OTHER = "More topics"
+PROGRAMS = "NCAA programs"          # group name in tags.json (one alias list per school)
+PROG_W, PROG_M = "NCAAW programs", "NCAAM programs"
+PROG_X = "NCAA programs · level not set"
+SITE_URL = "https://hoopthink.net"
+# hashtags that only ever mean the women's program
+WOMENS_TAGS = {"uconnwbb", "uscwbb", "ladyvols", "michiganwbb", "terpswbb", "bigeastwbb", "wbb", "wcbb",
+               "womenshoops", "womensbasketball", "geno", "ncaaw"}
+
+
+def slugify(t):
+    t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", t.lower().replace("'", "")).strip("-")
+
+
+def load_config():
+    cfg = json.load(open(os.path.join(HERE, "tags.json"), encoding="utf-8"))
+    alias = {}
+    for group, topics in cfg["groups"].items():
+        for name, tags in topics.items():
+            for t in tags:
+                alias[t.lower()] = (name, group)
+    return {d.lower() for d in cfg["drop"]}, alias
+
+
+def program_levels():
+    cfg = json.load(open(os.path.join(HERE, "tags.json"), encoding="utf-8"))
+    return cfg.get("program_levels", {})
+
+
+def prog_topic(name, level):
+    """'UConn', 'NCAAW' -> ('UConn · NCAAW', 'NCAAW programs')."""
+    if level == "NCAAW":
+        return f"{name} · NCAAW", PROG_W
+    if level == "NCAAM":
+        return f"{name} · NCAAM", PROG_M
+    return f"{name} · level not set", PROG_X
+
+
+def base_program(topic):
+    return topic.rsplit(" · ", 1)[0]
+
+
+def topic_for(tag, drop, alias):
+    key = tag.lstrip("#").lower()
+    if key in drop:
+        return None
+    if key in alias:
+        return alias[key]
+    name = re.sub(r"(?<=[a-z])(?=[A-Z0-9])|(?<=[A-Z])(?=[A-Z][a-z])", " ", tag.lstrip("#"))
+    return (name, OTHER)
+
+
+def text_of(fragment):
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", fragment)).split())
+
+
+PART = re.compile(r'(?P<h><h(?P<lv>[234])(?P<attr>[^>]*)>(?P<title>.*?)</h(?P=lv)>)'
+                  r'|(?P<tags><p class="tags">(?P<body>.*?)</p>)'
+                  r'|<p class="kicker[^"]*">(?P<kick>.*?)</p>'
+                  r'|(?P<sec><section\b[^>]*>|</article>)', re.S)
+# headings that label a part of the page rather than a story
+NOT_STORIES = {"sources", "on deck", "lead stories", "nba", "ncaam", "ncaaw", "film room",
+               "the pipeline", "the business", "world cup qualifying", "social pack", "standings"}
+
+
+def parse(page):
+    """Stories in page order: each heading with the kicker above it and the hashtag lines below it."""
+    start = page.find('<div class="page">')
+    stories, kicker, cur = [], "", None
+    for m in PART.finditer(page, max(start, 0)):
+        if m.group("h"):
+            cur = {"m": m, "title": text_of(m.group("title")), "kicker": kicker, "blocks": [], "level": m.group("lv")}
+            stories.append(cur)
+            kicker = ""
+        elif m.group("sec"):
+            cur = None  # a new section: its tag lines don't belong to the story above it
+        elif m.group("tags"):
+            if cur:
+                cur["blocks"].append(m)
+        else:
+            kicker = text_of(m.group("kick"))
+    return stories
+
+
+def derive(title, kicker, alias):
+    """Fallback tags for a story with no hashtag line: exact topic names found in its headline/kicker."""
+    hay = f" {kicker} {title} "
+    found = {}
+    for name, group in set(alias.values()):
+        if group in ("Business & beats",):
+            continue
+        short = name.split()[-1] if group == "Players" else name
+        if re.search(rf"(?<![\w])(?<!East )(?<!Southeast )(?<!West ){re.escape(short)}(?![\w])(?! State| A&M| Tech)", hay):
+            found[name] = group
+    return sorted(found.items())
+
+
+def story_level(kicker, raw_tags, topics):
+    """NCAAW / NCAAM / None for a college story."""
+    parts = [p.strip().upper() for p in kicker.split("·")]
+    k = {p for p in parts if p in ("NCAAM", "NCAAW")}
+    if len(k) == 1:
+        return k.pop()
+    t = {n for n in ("NCAAM", "NCAAW") if n in topics}
+    if len(t) == 1 and not k:
+        return t.pop()
+    if any(r.lower() in WOMENS_TAGS for r in raw_tags) and "NCAAM" not in k:
+        return "NCAAW"
+    return None
+
+
+def process_edition(path, date, drop, alias, overrides=None):
+    overrides = overrides or {}
+    page = open(path, encoding="utf-8").read()
+    stories = parse(page)
+    used, edits, out = set(re.findall(r'\sid="([^"]+)"', page)), [], []
+    for i, s in enumerate(stories):
+        m = s["m"]
+        if s["title"].lower() in NOT_STORIES or s["title"].lower().startswith("also "):
+            continue  # a section label or roundup, not a story
+        topics, raw = {}, []
+        for b in s["blocks"]:
+            for tag in re.findall(r"#[A-Za-z0-9_]+", text_of(b.group("body"))):
+                raw.append(tag.lstrip("#"))
+                t = topic_for(tag, drop, alias)
+                if t:
+                    topics[t[0]] = t[1]
+        derived = re.search(r'data-tags="([^"]*)"', m.group("attr"))
+        if not s["blocks"]:
+            # only a story headline (h3 or the lead) can be auto-tagged, never a section label
+            if derived:
+                names = html.unescape(derived.group(1)).split("|")
+                lookup = {n: g for n, g in alias.values()}
+                topics = {n: lookup.get(n, OTHER) for n in names if n}
+            elif "hed-m" in m.group("attr") or "hed-l" in m.group("attr"):
+                topics = dict(derive(s["title"], s["kicker"], alias))
+        if not topics:
+            continue
+        # league/level from the kicker, so the level filter is complete
+        lead_word = s["kicker"].split("·")[0].strip().upper()
+        if lead_word in ("NBA", "WNBA", "NCAAM", "NCAAW"):
+            topics.setdefault(lead_word, LEVEL)
+        # split college programs into NCAAW / NCAAM programs
+        progs = [n for n, g in topics.items() if g == PROGRAMS]
+        if progs:
+            level = story_level(s["kicker"], raw, topics)
+            fixed = overrides.get(f'{date}|{s["title"]}', {})
+            auto = not s["blocks"]
+            for n in progs:
+                del topics[n]
+                lv = fixed.get(n, level)
+                if lv is None and auto:
+                    continue  # a headline word match (Memphis, Houston) on a non-college story
+                name, group = prog_topic(n, lv)
+                topics[name] = group
+                if lv in ("NCAAM", "NCAAW"):
+                    topics.setdefault(lv, LEVEL)
+                else:
+                    print(f'WARNING: {date} "{s["title"]}": can\'t tell if {n} is NCAAW or NCAAM; '
+                          f'add it to program_levels in tools/tags.json', file=sys.stderr)
+            if not topics:
+                continue
+        attr = m.group("attr")
+        got = re.search(r'\sid="([^"]+)"', attr)
+        if got:
+            sid = got.group(1)
+        else:
+            base = "s-" + (slugify(s["title"])[:60].strip("-") or str(i))
+            sid, n = base, 2
+            while sid in used:
+                sid, n = f"{base}-{n}", n + 1
+            used.add(sid)
+            attr += f' id="{sid}"'
+        if not s["blocks"] and not derived:
+            stored = [base_program(n) if topics[n] in (PROG_W, PROG_M, PROG_X) else n for n in topics]
+            attr += f' data-tags="{E("|".join(dict.fromkeys(stored)))}"'
+        if attr != m.group("attr"):
+            edits.append((m.start(), m.end(), f'<h{s["level"]}{attr}>{m.group("title")}</h{s["level"]}>'))
+        for b in s["blocks"]:
+
+            def link(mm):
+                t = topic_for(mm.group(0), drop, alias)
+                if not t:
+                    return mm.group(0)
+                name = t[0]
+                if t[1] == PROGRAMS:
+                    split = [n for n in topics if base_program(n) == name and topics[n] in (PROG_W, PROG_M, PROG_X)]
+                    name = split[0] if split else name
+                return f'<a href="{URL}#{slugify(name)}">{mm.group(0)}</a>'
+            body = re.sub(r"</?a\b[^>]*>", "", b.group("body"))
+            new = re.sub(r"(?<![&\w])#[A-Za-z][A-Za-z0-9_]*", link, body)
+            if new != b.group("body"):
+                edits.append((b.start(), b.end(), f'<p class="tags">{new}</p>'))
+        out.append({"date": date, "title": s["title"], "kicker": s["kicker"],
+                    "url": f"/the-24/{date}/#{sid}", "topics": topics})
+    for a, b, new in sorted(edits, reverse=True):
+        page = page[:a] + new + page[b:]
+    css = "<style id=\"tag-css\">.tags a{color:inherit;text-decoration:underline;text-underline-offset:3px}.tags a:hover{color:var(--clock)}[id^=\"s-\"]{scroll-margin-top:90px}</style>"
+    if 'id="tag-css"' not in page:
+        page = page.replace("</head>", css + "</head>", 1)
+    if edits or 'id="tag-css"' in page:
+        open(path, "w", encoding="utf-8").write(page)
+    return out
+
+
+def nice_date(iso):
+    d = datetime.date.fromisoformat(iso)
+    m = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."][d.month - 1]
+    return f"{m} {d.day}, {d.year}"
+
+
+PAGE = r"""<!doctype html>
+<html data-kind="main" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 Tags | Hoop Think</title>
+<meta name="description" content="Search every story in The 24 by topic: leagues, teams, players and the business of basketball.">
+<link rel="canonical" href="https://hoopthink.net/the-24/tags/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hoopthink.net/the-24/tags/">
+<meta property="og:title" content="24 Tags | Hoop Think">
+<meta property="og:description" content="Search every story in The 24 by topic.">
+<meta property="og:image" content="https://hoopthink.net/img/og.jpg">
+<meta name="theme-color" content="#15100E">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/article.css">
+<style>
+.tg{border-top:1px solid var(--line);padding:32px 0 72px}
+.tg .wrap{display:grid;gap:22px;min-width:0}
+.tg label{font-family:BST;font-weight:700;font-size:15px;color:var(--ball-hi);display:block;margin-bottom:6px}
+.tg input{box-sizing:border-box;width:100%;min-height:50px;padding:0 14px;font-size:17px;font-family:inherit;background:transparent;color:var(--white);border:1.5px solid var(--line);border-radius:3px}
+.tg input:focus-visible,.tg button:focus-visible{outline:2px solid var(--ball-hi);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips button{min-height:40px;padding:0 12px;background:transparent;border:1.5px solid var(--line);border-radius:3px;font-family:BST;font-weight:700;font-size:15px;color:var(--white);cursor:pointer}
+.chips button i{font-style:normal;font-weight:600;color:var(--dim);margin-left:6px}
+.chips button[aria-pressed="true"]{border-color:var(--ball-hi);box-shadow:inset 0 0 0 1px var(--ball-hi);color:var(--ball-hi)}
+.tg details{border-top:1px solid var(--line)}
+.tg summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-family:BST;font-weight:700;font-size:17px;color:var(--white)}
+.tg details .chips{padding:4px 0 16px}
+.tg-status{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;border-top:2px solid var(--smoke);padding-top:14px}
+.tg-status h2{margin:0;font-family:BSD;font-weight:900;font-size:30px;color:var(--white)}
+.tg-status button{min-height:40px;padding:0 12px;background:transparent;border:1.5px solid var(--line);border-radius:3px;color:var(--white);cursor:pointer}
+.res{list-style:none;margin:0;padding:0}
+.res li{border-bottom:1px solid var(--line);padding:14px 0}
+.res .meta{display:block;font-family:BST;font-weight:700;font-size:14px;color:var(--ball-hi)}
+.res a{display:block;font-size:19px;line-height:1.35;color:var(--white);text-decoration:none;margin:2px 0 4px}
+.res a:hover{color:var(--maple)}
+.res .t{display:block;font-size:14px;color:var(--dim);overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<main>
+  <section class="sec-intro">
+    <div class="wrap">
+      <p class="flag"><b>The 24</b> <a href="/the-24/">All editions</a></p>
+      <h1>24 Tags</h1>
+      <p class="desc">Search every story in The 24 by topic. __COUNT__ stories from __EDITIONS__ editions.</p>
+    </div>
+  </section>
+
+  <section class="tg">
+    <div class="wrap">
+      <div><label for="q">Search a topic, team, player or headline</label>
+      <input id="q" type="search" autocomplete="off" placeholder="NIL, UConn, Wembanyama..."></div>
+__CHIPS__
+      <div class="tg-status"><h2 id="count" aria-live="polite">Latest stories</h2><button type="button" id="clear" hidden>Clear search</button></div>
+      <ul class="res" id="res">
+__ROWS__      </ul>
+      <p id="none" hidden>No stories match. Try a team, player or topic name.</p>
+      <p><button type="button" id="more" class="more-btn" hidden>Show more stories</button></p>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  var rows=[].slice.call(document.querySelectorAll('#res li')),btns=[].slice.call(document.querySelectorAll('[data-topic]'));
+  var q=document.getElementById('q'),count=document.getElementById('count'),clear=document.getElementById('clear'),none=document.getElementById('none'),more=document.getElementById('more');
+  var topic='',limit=40;
+  function norm(s){return s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[’']/g,'').replace(/#/g,'')}
+  var text=rows.map(function(r){return norm(r.textContent+' '+r.getAttribute('data-search'))});
+  var legacy=__LEGACY__;
+  function name(slug){var b=btns.filter(function(x){return x.dataset.topic===slug})[0];return b?b.dataset.name:(legacy[slug]?legacy[slug]+' · NCAAW and NCAAM':'')}
+  function draw(){
+    var words=norm(q.value).split(/\s+/).filter(Boolean),hits=0;
+    rows.forEach(function(r,i){
+      var ok=(!topic||(' '+r.dataset.topics+' ').indexOf(' '+topic+' ')>-1)&&words.every(function(w){return text[i].indexOf(w)>-1});
+      if(ok)hits++;
+      r.hidden=!ok||hits>limit;
+    });
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.topic===topic?'true':'false')});
+    var active=topic||words.length;
+    count.textContent=active?hits+(hits===1?' story':' stories')+(topic?' · '+(name(topic)||topic):''):'Latest stories';
+    clear.hidden=!active;none.hidden=hits>0;more.hidden=hits<=limit;
+  }
+  function fromHash(){
+    var h=decodeURIComponent(location.hash.slice(1));
+    topic=name(h)?h:'';limit=40;draw();
+    var sel=btns.filter(function(x){return x.dataset.topic===topic})[0],box=sel&&sel.closest('details');if(box)box.open=true;
+    if(topic)document.querySelector('.tg-status').scrollIntoView();
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var next=topic===b.dataset.topic?'':b.dataset.topic;
+    if(next)location.hash=next;else{history.replaceState(null,'',location.pathname);topic='';limit=40;draw()}
+  })});
+  q.addEventListener('input',function(){limit=40;draw()});
+  clear.addEventListener('click',function(){q.value='';topic='';limit=40;history.replaceState(null,'',location.pathname);draw();q.focus()});
+  more.addEventListener('click',function(){limit+=40;draw()});
+  addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
+</body>
+</html>
+"""
+
+
+def render(site, stories, editions, group_order):
+    counts, groups = {}, {}
+    for s in stories:
+        for n, g in s["topics"].items():
+            counts[n] = counts.get(n, 0) + 1
+            groups[n] = g
+
+    def chip(n):
+        label = base_program(n) if groups[n] in (PROG_W, PROG_M, PROG_X) else n
+        return (f'<li><button type="button" data-topic="{slugify(n)}" data-name="{E(n)}" aria-pressed="false">'
+                f'{E(label)}<i>{counts[n]}</i></button></li>')
+    order = []
+    for g in group_order:
+        order += [PROG_W, PROG_M, PROG_X] if g == PROGRAMS else [g]
+    chips = ""
+    for g in order + [OTHER]:
+        names = [n for n in counts if groups[n] == g]
+        if not names:
+            continue
+        names.sort(key=lambda n: (-counts[n], n.lower()))
+        ul = f'<ul class="chips">{"".join(chip(n) for n in names)}</ul>'
+        if g == LEVEL:
+            chips += f'      <div><label>Level</label>{ul}</div>\n'
+        else:
+            chips += f'      <details><summary>{E(g)} ({len(names)})</summary>{ul}</details>\n'
+    if len({slugify(n) for n in counts}) != len(counts):
+        print("WARNING: two topics share a link name; check tools/tags.json", file=sys.stderr)
+    rows, legacy = "", {}
+    for s in stories:
+        names = sorted(s["topics"], key=str.lower)
+        meta = nice_date(s["date"]) + (f' · {s["kicker"]}' if s["kicker"] else "")
+        slugs = [slugify(n) for n in names]
+        for n in names:  # old links like #uconn still find every UConn story, both levels
+            if groups[n] in (PROG_W, PROG_M, PROG_X):
+                legacy[slugify(base_program(n))] = base_program(n)
+                slugs.append(slugify(base_program(n)))
+        rows += (f'        <li data-topics="{" ".join(dict.fromkeys(slugs))}" data-search="{E(s["date"])}">'
+                 f'<span class="meta">{E(meta)}</span><a href="{E(s["url"])}">{E(s["title"])}</a>'
+                 f'<span class="t">{E(" · ".join(dict.fromkeys(base_program(n) if groups[n] in (PROG_W, PROG_M, PROG_X) else n for n in names)))}</span></li>\n')
+    page = (PAGE.replace("__COUNT__", str(len(stories))).replace("__EDITIONS__", str(editions))
+            .replace("__CHIPS__", chips.rstrip("\n")).replace("__ROWS__", rows)
+            .replace("__LEGACY__", json.dumps(legacy, ensure_ascii=False).replace("</", "<\\/")))
+    d = os.path.join(site, "the-24", "tags")
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)
+    return len(counts)
+
+
+def write_programs(site, stories):
+    """/the-24/tags/programs.json: every college program with its NCAAW and NCAAM stories, newest first.
+    The 4PN team pages read this to build each school's The 24 library."""
+    out = {}
+    for s in stories:
+        for n, g in s["topics"].items():
+            if g not in (PROG_W, PROG_M):
+                continue
+            name = base_program(n)
+            rec = out.setdefault(slugify(name), {"name": name, "NCAAW": [], "NCAAM": []})
+            rec["NCAAW" if g == PROG_W else "NCAAM"].append({
+                "date": s["date"], "title": s["title"], "kicker": s["kicker"], "url": SITE_URL + s["url"],
+                "tags": sorted(base_program(t) for t in s["topics"] if t != n and s["topics"][t] != LEVEL)})
+    data = {"source": "The 24 · HoopThink", "updated": stories[0]["date"] if stories else None,
+            "tags_page": SITE_URL + URL, "programs": dict(sorted(out.items()))}
+    d = os.path.join(site, "the-24", "tags")
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "programs.json"), "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    return len(out)
+
+
+def build(site):
+    """Tag every edition and rebuild /the-24/tags/. Returns (stories, topics, editions)."""
+    drop, alias = load_config()
+    overrides = program_levels()
+    order = list(json.load(open(os.path.join(HERE, "tags.json"), encoding="utf-8"))["groups"])
+    paths = sorted(glob.glob(os.path.join(site, "the-24", "20??-??-??", "index.html")), reverse=True)
+    stories = []
+    for p in paths:
+        date = os.path.basename(os.path.dirname(p))
+        found = process_edition(p, date, drop, alias, overrides)
+        if not found:
+            print(f"WARNING: no tagged stories in {date}", file=sys.stderr)
+        stories += found
+    topics = render(site, stories, len(paths), order)
+    write_programs(site, stories)
+    return len(stories), topics, len(paths)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--site", default="site")
+    print("stories %d, topics %d, editions %d" % build(ap.parse_args().site))

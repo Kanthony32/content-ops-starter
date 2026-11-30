@@ -181,6 +181,17 @@ else:
     t = t.replace("          <!-- THE24:LIST:START -->\n", "          <!-- THE24:LIST:START -->\n" + row, 1)
 if n1 != 1 or "THE24:LIST:START" not in t: sys.exit("archive markers not found")
 open(apath, "w", encoding="utf-8").write(t)
+# story tags + the "24 Tags" page (tools/build_tags.py.txt). Never blocks the daily publish.
+sys.dont_write_bytecode = True
+try:
+    import importlib.machinery, importlib.util
+    _tp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_tags.py.txt")
+    _ld = importlib.machinery.SourceFileLoader("build_tags", _tp)
+    _bt = importlib.util.module_from_spec(importlib.util.spec_from_loader("build_tags", _ld))
+    _ld.exec_module(_bt)
+    print("tags: stories %d, topics %d, editions %d" % _bt.build(site))
+except Exception as e:  # noqa
+    print("WARNING: 24 Tags page NOT rebuilt:", e, file=sys.stderr)
 # shared site chrome: header + menu + footer + light/dark toggle + Playbook hub (tools/chrome.py.txt).
 # Tools are stored as .py.txt because the Site Source artifact won't hold .py files. Python runs them fine.
 # Never blocks the daily publish: if chrome is missing, warn loudly; the next run that has it backfills.

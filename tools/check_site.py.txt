@@ -77,6 +77,14 @@ lrows = re.findall(r'href="/live/(\d{4}-\d{2}-\d{2})/"', lm.group(1)) if lm else
 if lrows and f'href="/live/{lrows[0]}/"' not in pb:
     fail(f"The Playbook doesn't list the newest Live day ({lrows[0]}); chrome didn't rebuild the hub")
 
+# 4b. 24 Tags page is current (warn only: it must never block a daily publish)
+try:
+    _tg = open(os.path.join(site, "the-24", "tags", "index.html"), encoding="utf-8").read()
+    if rows and f'href="/the-24/{rows[0][0]}/#' not in _tg:
+        warn(f"24 Tags doesn't list the newest edition ({rows[0][0]}); run tools/build_tags.py.txt")
+except OSError:
+    warn("24 Tags page is missing; run tools/build_tags.py.txt")
+
 # 5. every page carries the shared header/footer; no review-only material leaks
 for p in glob.glob(os.path.join(site, "**", "*.html"), recursive=True):
     rel = os.path.relpath(p, root)

@@ -80,6 +80,10 @@
           "href": "/the-24/"
         },
         {
+          "title": "24 Tags",
+          "href": "/the-24/tags/"
+        },
+        {
           "title": "The 24 Live",
           "href": "/live/"
         }
@@ -103,7 +107,7 @@
   "articles": {
     "/shell-drill-daily-vitamin/": {
       "title": "The Shell Drill Is a Daily Vitamin, Not a Preseason Install",
-      "dek": "Earl Watson calls the shell a daily vitamin. Team defense isn\u2019t installed once. It\u2019s taken every day, in small doses. The jobs, the teaching points and a five-to-eight-minute plan.",
+      "dek": "Earl Watson calls the shell a daily vitamin. Team defense isn’t installed once. It’s taken every day, in small doses. The jobs, the teaching points and a five-to-eight-minute plan.",
       "img": "/img/film-room/shell-drill-banner.jpg",
       "alt": "HoopThink graphic: Shell Drill, The Daily Vitamin. Team defense is taken every day, in small doses. Inspired by Earl Watson.",
       "label": "Film Room"

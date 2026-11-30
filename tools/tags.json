@@ -1,0 +1,680 @@
+{
+ "drop": [
+  "The24",
+  "HoopThink",
+  "4PN",
+  "TurnpikeReport",
+  "WestviewMarketIntelligence",
+  "CollegeHoops",
+  "MensBasketball",
+  "WBD",
+  "WBTT",
+  "TheRealSC"
+ ],
+ "groups": {
+  "Level": {
+   "NBA": [
+    "NBA"
+   ],
+   "WNBA": [
+    "WNBA",
+    "WNBAFinals"
+   ],
+   "NCAAM": [
+    "NCAAM"
+   ],
+   "NCAAW": [
+    "NCAAW"
+   ],
+   "FIBA & World": [
+    "FIBAWC",
+    "FIBA",
+    "WorldCupQualifiers",
+    "WorldCup2027"
+   ]
+  },
+  "Business & beats": {
+   "Sports Business": [
+    "TheBusiness",
+    "SportsBusiness",
+    "FrontOffice"
+   ],
+   "NIL": [
+    "NIL"
+   ],
+   "Revenue Sharing": [
+    "RevenueSharing"
+   ],
+   "Eligibility": [
+    "Eligibility"
+   ],
+   "NCAA & Governance": [
+    "NCAA",
+    "CollegeAthletics",
+    "CollegeSports"
+   ],
+   "College Sports Commission": [
+    "CSC"
+   ],
+   "Recruiting": [
+    "Recruiting",
+    "SigningDay"
+   ],
+   "The Pipeline": [
+    "ThePipeline"
+   ],
+   "Transfer Portal": [
+    "TransferPortal"
+   ],
+   "Reform": [
+    "Reform",
+    "ReformDesk"
+   ],
+   "Officiating": [
+    "Officiating",
+    "ReplayReview"
+   ],
+   "Film Room": [
+    "FilmRoom",
+    "HoopsAnalytics",
+    "BallMovement"
+   ],
+   "Player Development": [
+    "PlayerDevelopment",
+    "GrassrootsBasketball"
+   ],
+   "Injuries & Player Safety": [
+    "InjuryReport",
+    "PlayerSafety"
+   ],
+   "Trades": [
+    "TradeTalk",
+    "TradeRequest",
+    "NBATrades"
+   ],
+   "Expansion": [
+    "Expansion"
+   ],
+   "Streaming & Media": [
+    "Streaming"
+   ],
+   "NBA Cup": [
+    "NBACup"
+   ],
+   "Women's Basketball": [
+    "WBB",
+    "WCBB",
+    "WomensHoops",
+    "WomensBasketball"
+   ],
+   "Feast Week": [
+    "FeastWeek"
+   ],
+   "Rankings": [
+    "APTop25",
+    "APPoll",
+    "PowerRankings"
+   ],
+   "Big East": [
+    "BIGEASTwbb"
+   ],
+   "Division III": [
+    "D3hoops"
+   ],
+   "G League": [
+    "GLeague"
+   ]
+  },
+  "NBA teams": {
+   "Hawks": [
+    "Hawks",
+    "TrueToAtlanta"
+   ],
+   "Celtics": [
+    "Celtics",
+    "BleedGreen",
+    "DifferentHere"
+   ],
+   "Nets": [
+    "Nets",
+    "BrooklynGrit"
+   ],
+   "Hornets": [
+    "Hornets",
+    "LetsFly"
+   ],
+   "Bulls": [
+    "Bulls"
+   ],
+   "Cavaliers": [
+    "Cavs",
+    "LetEmKnow"
+   ],
+   "Mavericks": [
+    "Mavs",
+    "MFFL"
+   ],
+   "Nuggets": [
+    "Nuggets",
+    "MileHighBasketball"
+   ],
+   "Pistons": [
+    "Pistons",
+    "DetroitBasketball"
+   ],
+   "Warriors": [
+    "Warriors",
+    "DubNation"
+   ],
+   "Rockets": [
+    "Rockets",
+    "RunAsOne"
+   ],
+   "Pacers": [
+    "Pacers",
+    "BoomBaby"
+   ],
+   "Clippers": [
+    "Clippers",
+    "ClipperNation"
+   ],
+   "Lakers": [
+    "Lakers",
+    "LakeShow"
+   ],
+   "Grizzlies": [
+    "Grizzlies",
+    "GrindCity",
+    "GrzNGrind",
+    "GrzNxt"
+   ],
+   "Heat": [
+    "Heat",
+    "HeatCulture",
+    "HEATCulture"
+   ],
+   "Bucks": [
+    "Bucks",
+    "FearTheDeer"
+   ],
+   "Timberwolves": [
+    "Timberwolves",
+    "RaisedByWolves"
+   ],
+   "Pelicans": [
+    "Pelicans"
+   ],
+   "Knicks": [
+    "Knicks"
+   ],
+   "Thunder": [
+    "Thunder",
+    "ThunderUp",
+    "OKC"
+   ],
+   "Magic": [
+    "Magic",
+    "MagicTogether"
+   ],
+   "76ers": [
+    "Sixers",
+    "PhilaUnite"
+   ],
+   "Suns": [
+    "Suns",
+    "LetsGoSuns",
+    "ValleyProud"
+   ],
+   "Trail Blazers": [
+    "Blazers",
+    "RipCity"
+   ],
+   "Kings": [
+    "Kings",
+    "SacramentoProud",
+    "LightTheBeam"
+   ],
+   "Spurs": [
+    "Spurs",
+    "PorVida"
+   ],
+   "Raptors": [
+    "Raptors",
+    "WeTheNorth"
+   ],
+   "Jazz": [
+    "Jazz",
+    "TakeNote"
+   ],
+   "Wizards": [
+    "Wizards",
+    "DCAboveAll"
+   ]
+  },
+  "WNBA teams": {
+   "Valkyries": [
+    "Valkyries",
+    "Ballhalla"
+   ],
+   "Dream": [
+    "AtlantaDream",
+    "DoItForTheDream"
+   ],
+   "Liberty": [
+    "NewYorkForever"
+   ],
+   "Sparks": [
+    "Sparks"
+   ]
+  },
+  "NCAA programs": {
+   "UConn": [
+    "UConn",
+    "UConnWBB",
+    "Huskies"
+   ],
+   "Duke": [
+    "Duke",
+    "GoDuke",
+    "CameronIndoor"
+   ],
+   "USC": [
+    "USC",
+    "USCWBB",
+    "FightOn"
+   ],
+   "UCLA": [
+    "UCLA",
+    "GoBruins"
+   ],
+   "Kentucky": [
+    "Kentucky",
+    "BBN",
+    "BleedBlue"
+   ],
+   "Louisville": [
+    "Louisville",
+    "GoCards"
+   ],
+   "South Carolina": [
+    "Gamecocks"
+   ],
+   "Texas": [
+    "HookEm"
+   ],
+   "Houston": [
+    "Houston",
+    "GoCoogs"
+   ],
+   "LSU": [
+    "LSU",
+    "GeauxTigers"
+   ],
+   "Tennessee": [
+    "Tennessee",
+    "Vols",
+    "GoVols",
+    "LadyVols",
+    "GBO"
+   ],
+   "Michigan": [
+    "GoBlue",
+    "MichiganWBB"
+   ],
+   "Michigan State": [
+    "Spartans",
+    "GoGreen",
+    "SpartanDawgs"
+   ],
+   "Notre Dame": [
+    "NotreDame",
+    "GoIrish"
+   ],
+   "St. John's": [
+    "StJohns"
+   ],
+   "Kansas": [
+    "RockChalk"
+   ],
+   "Arizona": [
+    "Arizona",
+    "BearDown"
+   ],
+   "Arizona State": [
+    "SunDevils"
+   ],
+   "Alabama": [
+    "RollTide"
+   ],
+   "Auburn": [
+    "Auburn",
+    "WarEagle"
+   ],
+   "Virginia": [
+    "Virginia",
+    "GoHoos",
+    "Wahoowa"
+   ],
+   "Saint Mary's": [
+    "SaintMarys",
+    "Gaels"
+   ],
+   "Utah State": [
+    "UtahState"
+   ],
+   "Utah": [
+    "Utes"
+   ],
+   "Dayton": [
+    "Dayton"
+   ],
+   "Memphis": [
+    "Memphis",
+    "GoTigersGo"
+   ],
+   "Wichita State": [
+    "WichitaState"
+   ],
+   "Gonzaga": [
+    "Gonzaga",
+    "Zags"
+   ],
+   "Oklahoma": [
+    "Sooners"
+   ],
+   "Baylor": [
+    "SicEm"
+   ],
+   "Missouri": [
+    "Mizzou"
+   ],
+   "Providence": [
+    "Providence",
+    "Friars"
+   ],
+   "Purdue": [
+    "Purdue",
+    "BoilerUp"
+   ],
+   "Iowa": [
+    "Hawkeyes"
+   ],
+   "Illinois": [
+    "Illini"
+   ],
+   "Maryland": [
+    "TerpsWBB"
+   ],
+   "Seton Hall": [
+    "SetonHall",
+    "HALLin"
+   ],
+   "Ohio State": [
+    "GoBucks"
+   ],
+   "Texas A&M": [
+    "GigEm"
+   ],
+   "Oklahoma State": [
+    "GoPokes"
+   ],
+   "East Texas A&M": [
+    "ETAMU"
+   ],
+   "Saint Louis": [
+    "SaintLouis"
+   ],
+   "Alabama State": [
+    "AlabamaState"
+   ],
+   "Miami (Fla.)": [
+    "TheU"
+   ],
+   "BYU": [
+    "BYU"
+   ],
+   "Rutgers": [
+    "Rutgers"
+   ],
+   "Bowdoin": [
+    "Bowdoin"
+   ]
+  },
+  "National teams": {
+   "Argentina": [
+    "Argentina"
+   ],
+   "Bahamas": [
+    "Bahamas",
+    "BahaMar"
+   ],
+   "Brazil": [
+    "Brazil"
+   ],
+   "Canada": [
+    "Canada"
+   ],
+   "Greece": [
+    "Greece"
+   ],
+   "Iran": [
+    "Iran"
+   ],
+   "Philippines": [
+    "GilasPilipinas"
+   ],
+   "Spain": [
+    "Spain"
+   ],
+   "Uruguay": [
+    "Uruguay"
+   ],
+   "USA Basketball": [
+    "USABasketball"
+   ]
+  },
+  "Players": {
+   "Giannis Antetokounmpo": [
+    "Giannis"
+   ],
+   "Victor Wembanyama": [
+    "Wemby",
+    "Wembanyama"
+   ],
+   "Luka Doncic": [
+    "Luka",
+    "LukaMagic"
+   ],
+   "Stephen Curry": [
+    "StephCurry"
+   ],
+   "LeBron James": [
+    "LeBron"
+   ],
+   "Jayson Tatum": [
+    "Tatum",
+    "JaysonTatum"
+   ],
+   "Cooper Flagg": [
+    "CooperFlagg"
+   ],
+   "Shai Gilgeous-Alexander": [
+    "SGA"
+   ],
+   "JuJu Watkins": [
+    "JuJuWatkins"
+   ],
+   "Sarah Strong": [
+    "SarahStrong"
+   ],
+   "Anthony Edwards": [
+    "AntMan"
+   ],
+   "Devin Booker": [
+    "Booker",
+    "DevinBooker"
+   ],
+   "Donovan Mitchell": [
+    "Spida"
+   ],
+   "Damian Lillard": [
+    "Dame",
+    "DameTime"
+   ],
+   "Karl-Anthony Towns": [
+    "KAT"
+   ],
+   "Joel Embiid": [
+    "Embiid"
+   ],
+   "Alperen Sengun": [
+    "Sengun"
+   ],
+   "Jalen Brunson": [
+    "Brunson"
+   ],
+   "Jaylen Brown": [
+    "JaylenBrown"
+   ],
+   "Klay Thompson": [
+    "KlayThompson",
+    "Klay"
+   ],
+   "Zion Williamson": [
+    "Zion"
+   ],
+   "Yaxel Lendeborg": [
+    "Lendeborg"
+   ],
+   "Andrej Stojakovic": [
+    "Stojakovic"
+   ],
+   "Deni Avdija": [
+    "DeniAvdija"
+   ],
+   "Scottie Barnes": [
+    "ScottieBarnes"
+   ],
+   "Cade Cunningham": [
+    "CadeCunningham"
+   ],
+   "Ausar Thompson": [
+    "AusarThompson"
+   ],
+   "Paul George": [
+    "PaulGeorge"
+   ],
+   "Cameron Boozer": [
+    "CameronBoozer",
+    "Boozer"
+   ],
+   "Kevin Durant": [
+    "KD"
+   ],
+   "Kyrie Irving": [
+    "Kyrie"
+   ],
+   "Nikola Jokic": [
+    "Jokic"
+   ],
+   "LaMelo Ball": [
+    "LaMeloBall"
+   ],
+   "Tyrese Maxey": [
+    "TyreseMaxey"
+   ],
+   "Tyler Herro": [
+    "TylerHerro"
+   ],
+   "Bam Adebayo": [
+    "Bam"
+   ],
+   "Onyeka Okongwu": [
+    "Okongwu"
+   ],
+   "Julian Champagnie": [
+    "Champagnie"
+   ],
+   "Brice Sensabaugh": [
+    "Sensabaugh"
+   ],
+   "Milan Momcilovic": [
+    "Momcilovic"
+   ],
+   "Hannah Hidalgo": [
+    "Hidalgo"
+   ],
+   "Austin Reaves": [
+    "AustinReaves"
+   ],
+   "Ajay Mitchell": [
+    "AjayMitchell"
+   ],
+   "Bones Hyland": [
+    "BonesHyland"
+   ],
+   "Brook Lopez": [
+    "BrookLopez"
+   ],
+   "Dejounte Murray": [
+    "DejounteMurray"
+   ],
+   "Desmond Bane": [
+    "DesmondBane"
+   ],
+   "Dylan Harper": [
+    "DylanHarper"
+   ],
+   "Gabby Williams": [
+    "GabbyWilliams"
+   ],
+   "Jaden McDaniels": [
+    "JadenMcDaniels"
+   ],
+   "Jeremiah Fears": [
+    "JeremiahFears"
+   ],
+   "Joyce Edwards": [
+    "JoyceEdwards"
+   ],
+   "Tessa Johnson": [
+    "TessaJohnson"
+   ],
+   "Julius Randle": [
+    "JuliusRandle"
+   ],
+   "Marcus Smart": [
+    "MarcusSmart"
+   ],
+   "Myles Turner": [
+    "MylesTurner"
+   ],
+   "Stephon Castle": [
+    "StephonCastle"
+   ],
+   "Terrence Shannon Jr.": [
+    "TerrenceShannon"
+   ],
+   "VJ Edgecombe": [
+    "VJEdgecombe"
+   ],
+   "Tyran Stokes": [
+    "TyranStokes"
+   ],
+   "Geno Auriemma": [
+    "Geno"
+   ]
+  }
+ },
+ "program_levels": {
+  "2026-10-27|Jakyi Miles Stays Home With Arizona State": {
+   "Arizona State": "NCAAM"
+  },
+  "2026-11-17|Florida and South Carolina Hold No. 1": {
+   "South Carolina": "NCAAW"
+  },
+  "2026-11-25|Geno Is Raw. UConn Is Still Good. Here's the Fix.": {
+   "UConn": "NCAAW"
+  }
+ }
+}
