@@ -50,6 +50,7 @@
       "dek": "The money, structure and strategy shaping college and grassroots sports: revenue sharing, NIL, and how programs are built to pay for it.",
       "powered_by": "Westview Market Intelligence",
       "articles": [
+        "/three-systems-college-basketball/",
         "/players-era-different-future/",
         "/tennessee-cba-term-sheet/",
         "/kentucky-champions-blue-llc/"
@@ -106,6 +107,13 @@
     }
   ],
   "articles": {
+    "/three-systems-college-basketball/": {
+      "title": "The Three Systems Running College Basketball",
+      "dek": "One is a model. One is a bill. One is the law you’re signing under today. If you can’t tell them apart, you can’t tell what a recruiting promise is actually worth.",
+      "img": "/img/three-systems/three-systems-banner.jpg",
+      "alt": "HoopThink graphic: Three systems running college basketball. Tennessee CBA is a model, the Protect College Sports Act is a bill, House / NIL Go is in force today.",
+      "label": "Sports Business"
+    },
     "/florida-exporting-talent/": {
       "title": "Florida Is Exporting Its Talent and Importing Its Rosters",
       "dek": "Across Florida's 2025-26 rosters, the in-state pipeline is not filling the spots at home. International players outnumber Floridians, and the programs are filling the gap with imports.",
