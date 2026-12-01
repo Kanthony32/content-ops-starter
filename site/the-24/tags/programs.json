@@ -1,6 +1,6 @@
 {
  "source": "The 24 · HoopThink",
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "tags_page": "https://hoopthink.net/the-24/tags/",
  "programs": {
   "alabama": {
@@ -716,6 +716,13 @@
   "michigan": {
    "name": "Michigan",
    "NCAAW": [
+    {
+     "date": "2026-12-01",
+     "title": "Michigan Moves to 8-0",
+     "kicker": "NCAAW · Ann Arbor, Mich.",
+     "url": "https://hoopthink.net/the-24/2026-12-01/#s-michigan-moves-to-8-0",
+     "tags": []
+    },
     {
      "date": "2026-11-17",
      "title": "No. 2 Michigan 101, Central Michigan 30",

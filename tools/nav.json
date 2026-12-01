@@ -62,6 +62,7 @@
       "short": "Practical advice for players and families.",
       "dek": "Practical recruiting advice for players and families: what to ask, what to verify, and how to compare offers before committing.",
       "articles": [
+        "/florida-exporting-talent/",
         "/nil-explained-for-families/",
         "/does-your-school-pay-athletes/",
         "/student-athlete-fit-system/"
@@ -105,6 +106,13 @@
     }
   ],
   "articles": {
+    "/florida-exporting-talent/": {
+      "title": "Florida Is Exporting Its Talent and Importing Its Rosters",
+      "dek": "Across Florida's 2025-26 rosters, the in-state pipeline is not filling the spots at home. International players outnumber Floridians, and the programs are filling the gap with imports.",
+      "img": "/img/recruiting/florida-rosters-banner.jpg",
+      "alt": "HoopThink graphic: Where Florida rosters come from. Across 158 players on 12 programs: 33 Florida, 36 international, 89 other U.S.",
+      "label": "Recruiting"
+    },
     "/shell-drill-daily-vitamin/": {
       "title": "The Shell Drill Is a Daily Vitamin, Not a Preseason Install",
       "dek": "Earl Watson calls the shell a daily vitamin. Team defense isn’t installed once. It’s taken every day, in small doses. The jobs, the teaching points and a five-to-eight-minute plan.",
