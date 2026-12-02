@@ -1172,3 +1172,27 @@ body{margin:0;background:#0F1113}
 .tsys [data-panel][hidden],.tsys [data-v][hidden]{display:none}
 .tsys .t-src a{color:#C9CDD1;text-decoration:underline}
 .tsys .t-src li{margin:0 0 6px}
+
+/* photo treatments */
+.tsys .t-heroimg{position:absolute;left:0;right:0;top:0;height:760px;pointer-events:none}
+.tsys .t-heroimg img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 40%;filter:saturate(.85)}
+.tsys .t-heroimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,17,19,.88) 0%,rgba(15,17,19,.66) 48%,rgba(15,17,19,.24) 100%),linear-gradient(180deg,rgba(15,17,19,.16) 0%,rgba(15,17,19,.28) 55%,#0F1113 100%)}
+.tsys figure.t-photo{position:relative;margin:0;overflow:hidden;background:#0F1113}
+.tsys figure.t-photo img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
+.tsys figure.t-photo::after{content:"";position:absolute;inset:0;pointer-events:none}
+.tsys figure.t-dunk{height:720px}
+.tsys figure.t-dunk img{width:576px;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.tsys figure.t-dunk::before{content:"";position:absolute;inset:-40px;background:url(/img/three-systems/dunk.jpg) center 30%/cover;filter:blur(28px) brightness(.38)}
+.tsys figure.t-dunk img{position:relative}
+.tsys figure.t-dunk::after{background:linear-gradient(180deg,rgba(15,17,19,.55) 0%,transparent 18%,transparent 78%,#0F1113 100%)}
+.tsys figure.t-coach{height:500px}
+.tsys figure.t-coach img{object-position:50% 58%}
+.tsys figure.t-coach::after{background:linear-gradient(180deg,#171A1D 0%,rgba(15,17,19,.05) 24%,rgba(15,17,19,.12) 66%,#0F1113 100%)}
+@media (max-width:640px){
+.tsys .t-heroimg{height:620px}
+.tsys .t-heroimg::after{background:linear-gradient(180deg,rgba(15,17,19,.55) 0%,rgba(15,17,19,.68) 55%,#0F1113 100%)}
+.tsys .t-heroimg img{object-position:46% 50%}
+.tsys figure.t-dunk{height:auto;aspect-ratio:4/5}
+.tsys figure.t-dunk img{width:100%;-webkit-mask-image:none;mask-image:none}
+.tsys figure.t-coach{height:300px}
+}

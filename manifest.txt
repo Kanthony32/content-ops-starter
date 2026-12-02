@@ -15,6 +15,7 @@ site/fonts/big-shoulders-text-latin-600-normal.woff2
 site/fonts/big-shoulders-text-latin-700-normal.woff2
 site/fonts/source-serif-4-latin-opsz-italic.woff2
 site/fonts/source-serif-4-latin-opsz-normal.woff2
+site/hidalgo-vs-blakes-ii/index.html
 site/home.css
 site/how-to-watch-the-game/index.html
 site/img/apple-touch-icon.png
@@ -25,6 +26,7 @@ site/img/favicon.png
 site/img/film-room/ball-screen-footwork-banner.jpg
 site/img/film-room/how-to-watch-banner.jpg
 site/img/film-room/shell-drill-banner.jpg
+site/img/game-preview/hidalgo-blakes-banner.jpg
 site/img/home/hero-game-800.jpg
 site/img/home/hero-game.jpg
 site/img/kentucky/champions-blue-banner.jpg
@@ -47,6 +49,9 @@ site/img/players-era/players-era-banner.jpg
 site/img/recruiting/fit-system.jpg
 site/img/recruiting/florida-rosters-banner.jpg
 site/img/tennessee/term-sheet-banner.jpg
+site/img/three-systems/coach-view.jpg
+site/img/three-systems/dunk.jpg
+site/img/three-systems/hero-packed-gym.jpg
 site/img/three-systems/three-systems-banner.jpg
 site/img/timeout-economy/banner.jpg
 site/img/timeout-economy/graphic.jpg
@@ -202,6 +207,9 @@ site/the-24/2026-12-01/cards/the-24-025-banner.jpg
 site/the-24/2026-12-01/cards/the-24-025-number.png
 site/the-24/2026-12-01/cards/the-24-025-scores.png
 site/the-24/2026-12-01/index.html
+site/the-24/2026-12-02/cards/the-24-026-banner.jpg
+site/the-24/2026-12-02/cards/the-24-026-number.png
+site/the-24/2026-12-02/index.html
 site/the-24/index.html
 site/the-24/tags/index.html
 site/the-24/tags/programs.json

@@ -23,6 +23,7 @@
       "short": "Film, analytics and the decisions behind the game.",
       "dek": "How the game works, read the way a scout reads it. Film breakdowns, analytics and the decisions behind what happens on the floor.",
       "articles": [
+        "/hidalgo-vs-blakes-ii/",
         "/shell-drill-daily-vitamin/",
         "/ball-screen-footwork/",
         "/ball-screen-reads/",
@@ -217,6 +218,13 @@
       "dek": "Holiday, Daniels, Allen and Wade come from different eras and bodies, yet the footwork is identical: shrink the space, then swing step. What it means for development.",
       "img": "/img/film-room/ball-screen-footwork-banner.jpg",
       "alt": "HoopThink graphic: Shrink the space. Swing step. Holiday, Daniels, Allen and Wade: different bodies, different eras, identical footwork.",
+      "label": "Film Room"
+    },
+    "/hidalgo-vs-blakes-ii/": {
+      "title": "Hidalgo vs. Blakes II",
+      "dek": "No. 12 Notre Dame at No. 13 Vanderbilt is a rematch with real stakes. The Sweet 16 finish, the NPOY ladder, three things that decide it and our lean.",
+      "img": "/img/game-preview/hidalgo-blakes-banner.jpg",
+      "alt": "HoopThink graphic: Hidalgo vs. Blakes II. No. 12 Notre Dame (7-0) at No. 13 Vanderbilt (8-1), Thursday Dec. 3, 9 p.m. ET, Memorial Gymnasium, Nashville.",
       "label": "Film Room"
     }
   }
