@@ -1,6 +1,6 @@
 {
  "source": "The 24 · HoopThink",
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "tags_page": "https://hoopthink.net/the-24/tags/",
  "programs": {
   "alabama": {
@@ -18,6 +18,15 @@
     }
    ],
    "NCAAM": [
+    {
+     "date": "2026-12-03",
+     "title": "Miami Hangs 101 on Alabama",
+     "kicker": "NCAAM · Coral Gables, Fla.",
+     "url": "https://hoopthink.net/the-24/2026-12-03/#s-miami-hangs-101-on-alabama",
+     "tags": [
+      "Miami (Fla.)"
+     ]
+    },
     {
      "date": "2026-11-27",
      "title": "Qayden Samuels: 14 Points on Three Shots",
@@ -462,6 +471,15 @@
    "NCAAW": [],
    "NCAAM": [
     {
+     "date": "2026-12-03",
+     "title": "Kentucky Climbs Out of 15 to Take Down No. 2",
+     "kicker": "NCAAM · Charlottesville, Va.",
+     "url": "https://hoopthink.net/the-24/2026-12-03/#s-kentucky-climbs-out-of-15-to-take-down-no-2",
+     "tags": [
+      "UVA"
+     ]
+    },
+    {
      "date": "2026-11-30",
      "title": "Wichita State Wins 73-71 in Overtime at Kentucky",
      "kicker": "NCAAM · Friday · Rupp Arena",
@@ -603,6 +621,15 @@
    "name": "LSU",
    "NCAAW": [
     {
+     "date": "2026-12-03",
+     "title": "Mikaylah Williams Goes 30 and 10, LSU Is 10-0",
+     "kicker": "NCAAW · Chapel Hill, N.C.",
+     "url": "https://hoopthink.net/the-24/2026-12-03/#s-mikaylah-williams-goes-30-and-10-lsu-is-10-0",
+     "tags": [
+      "UConn"
+     ]
+    },
+    {
      "date": "2026-11-06",
      "title": "LSU 131, Texas Southern 22",
      "kicker": "NCAAW · Baton Rouge",
@@ -713,6 +740,15 @@
    "name": "Miami (Fla.)",
    "NCAAW": [],
    "NCAAM": [
+    {
+     "date": "2026-12-03",
+     "title": "Miami Hangs 101 on Alabama",
+     "kicker": "NCAAM · Coral Gables, Fla.",
+     "url": "https://hoopthink.net/the-24/2026-12-03/#s-miami-hangs-101-on-alabama",
+     "tags": [
+      "Alabama"
+     ]
+    },
     {
      "date": "2026-11-27",
      "title": "Miami Hangs 97 on Michigan",
@@ -1379,6 +1415,15 @@
   "uconn": {
    "name": "UConn",
    "NCAAW": [
+    {
+     "date": "2026-12-03",
+     "title": "Mikaylah Williams Goes 30 and 10, LSU Is 10-0",
+     "kicker": "NCAAW · Chapel Hill, N.C.",
+     "url": "https://hoopthink.net/the-24/2026-12-03/#s-mikaylah-williams-goes-30-and-10-lsu-is-10-0",
+     "tags": [
+      "LSU"
+     ]
+    },
     {
      "date": "2026-11-30",
      "title": "Strong Scores 25 as No. 7 UConn Beats No. 5 Duke",

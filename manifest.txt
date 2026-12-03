@@ -5,6 +5,7 @@ site/ball-screen-footwork/index.html
 site/ball-screen-reads/index.html
 site/briefing/hoop-think-preview-issue.pdf
 site/briefing/thanks/index.html
+site/dictionary/index.html
 site/does-your-school-pay-athletes/index.html
 site/favicon.ico
 site/film-room/index.html
@@ -210,6 +211,10 @@ site/the-24/2026-12-01/index.html
 site/the-24/2026-12-02/cards/the-24-026-banner.jpg
 site/the-24/2026-12-02/cards/the-24-026-number.png
 site/the-24/2026-12-02/index.html
+site/the-24/2026-12-03/cards/the-24-027-banner.jpg
+site/the-24/2026-12-03/cards/the-24-027-number.png
+site/the-24/2026-12-03/cards/the-24-027-scores.png
+site/the-24/2026-12-03/index.html
 site/the-24/index.html
 site/the-24/tags/index.html
 site/the-24/tags/programs.json

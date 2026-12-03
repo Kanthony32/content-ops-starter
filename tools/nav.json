@@ -44,6 +44,20 @@
       ]
     },
     {
+      "slug": "dictionary",
+      "name": "The Dictionary",
+      "path": "/dictionary/",
+      "short": "One term at a time, taught like a college course.",
+      "index_exists": true,
+      "articles": [],
+      "extra": [
+        {
+          "title": "Course catalog",
+          "href": "/dictionary/"
+        }
+      ]
+    },
+    {
       "slug": "sports-business",
       "name": "Sports Business",
       "path": "/sports-business/",
