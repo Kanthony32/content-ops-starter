@@ -1,6 +1,6 @@
 {
  "source": "The 24 · HoopThink",
- "updated": "2026-12-03",
+ "updated": "2026-12-07",
  "tags_page": "https://hoopthink.net/the-24/tags/",
  "programs": {
   "alabama": {
@@ -234,6 +234,16 @@
   "duke": {
    "name": "Duke",
    "NCAAW": [
+    {
+     "date": "2026-12-04",
+     "title": "Tessa Johnson Scores 25; No. 1 South Carolina Is 10-0",
+     "kicker": "NCAAW · Durham, N.C.",
+     "url": "https://hoopthink.net/the-24/2026-12-04/#s-tessa-johnson-scores-25-no-1-south-carolina-is-10-0",
+     "tags": [
+      "SECACC Challenge",
+      "South Carolina"
+     ]
+    },
     {
      "date": "2026-11-30",
      "title": "Strong Scores 25 as No. 7 UConn Beats No. 5 Duke",
@@ -891,6 +901,16 @@
    "name": "Notre Dame",
    "NCAAW": [
     {
+     "date": "2026-12-04",
+     "title": "Hidalgo: 29 Points, 10 Steals, 8 Assists",
+     "kicker": "NCAAW · Nashville",
+     "url": "https://hoopthink.net/the-24/2026-12-04/#s-hidalgo-29-points-10-steals-8-assists",
+     "tags": [
+      "Hannah Hidalgo",
+      "Vanderbilt"
+     ]
+    },
+    {
      "date": "2026-11-27",
      "title": "Hidalgo Owns the Notre Dame Record Book's Top Line",
      "kicker": "NCAAW · Battle 4 Atlantis",
@@ -1146,6 +1166,16 @@
   "south-carolina": {
    "name": "South Carolina",
    "NCAAW": [
+    {
+     "date": "2026-12-04",
+     "title": "Tessa Johnson Scores 25; No. 1 South Carolina Is 10-0",
+     "kicker": "NCAAW · Durham, N.C.",
+     "url": "https://hoopthink.net/the-24/2026-12-04/#s-tessa-johnson-scores-25-no-1-south-carolina-is-10-0",
+     "tags": [
+      "Duke",
+      "SECACC Challenge"
+     ]
+    },
     {
      "date": "2026-11-30",
      "title": "No. 1 South Carolina Wins 109-41",
