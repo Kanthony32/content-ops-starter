@@ -54,6 +54,7 @@
       "short": "One term at a time, taught like a college course.",
       "index_exists": true,
       "articles": [
+        "/dictionary/pace/",
         "/dictionary/spacing/"
       ],
       "extra": [
@@ -265,6 +266,13 @@
       "img": "/img/game-preview/hidalgo-blakes-banner.jpg",
       "alt": "HoopThink graphic: Hidalgo vs. Blakes II. No. 12 Notre Dame (7-0) at No. 13 Vanderbilt (8-1), Thursday Dec. 3, 9 p.m. ET, Memorial Gymnasium, Nashville.",
       "label": "Film Room"
+    },
+    "/dictionary/pace/": {
+      "title": "Day 02: Pace",
+      "dek": "Pace is a decision, not a sprint.",
+      "img": "/img/dictionary/pace-banner.jpg",
+      "alt": "HoopThink Course 102 graphic: Pace. A decision, not a sprint.",
+      "label": "Course 102"
     },
     "/dictionary/spacing/": {
       "title": "Day 01: Spacing",

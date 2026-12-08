@@ -6,6 +6,7 @@ site/ball-screen-reads/index.html
 site/briefing/hoop-think-preview-issue.pdf
 site/briefing/thanks/index.html
 site/dictionary/index.html
+site/dictionary/pace/index.html
 site/dictionary/spacing/index.html
 site/does-your-school-pay-athletes/index.html
 site/duke-nike-stay-duke/index.html
@@ -144,6 +145,7 @@ site/img/apple-touch-icon.png
 site/img/ball-screen/two-defenders-banner.jpg
 site/img/belt/the-belt-og.jpg
 site/img/cover.jpg
+site/img/dictionary/pace-banner.jpg
 site/img/dictionary/spacing-banner.jpg
 site/img/duke-nike/banner.jpg
 site/img/duke-nike/nike-duke.jpg
@@ -223,6 +225,8 @@ site/live/2026-12-04/index.html
 site/live/2026-12-04/live-banner.jpg
 site/live/2026-12-07/index.html
 site/live/2026-12-07/live-banner.jpg
+site/live/2026-12-08/index.html
+site/live/2026-12-08/live-banner.jpg
 site/live/index.html
 site/market-intelligence/index.html
 site/market-intelligence/issue-5/index.html
@@ -360,6 +364,10 @@ site/the-24/2026-12-04/index.html
 site/the-24/2026-12-07/cards/the-24-029-banner.jpg
 site/the-24/2026-12-07/cards/the-24-029-number.png
 site/the-24/2026-12-07/index.html
+site/the-24/2026-12-08/cards/the-24-030-banner.jpg
+site/the-24/2026-12-08/cards/the-24-030-number.png
+site/the-24/2026-12-08/cards/the-24-030-scores.png
+site/the-24/2026-12-08/index.html
 site/the-24/index.html
 site/the-24/tags/index.html
 site/the-24/tags/programs.json

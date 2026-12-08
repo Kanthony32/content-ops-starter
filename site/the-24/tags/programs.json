@@ -1,6 +1,6 @@
 {
  "source": "The 24 · HoopThink",
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "tags_page": "https://hoopthink.net/the-24/tags/",
  "programs": {
   "alabama": {
@@ -424,7 +424,17 @@
      ]
     }
    ],
-   "NCAAM": []
+   "NCAAM": [
+    {
+     "date": "2026-12-08",
+     "title": "Indiana Moves to 11-0 With a 20-Point Road Win",
+     "kicker": "NCAAM · Iowa City",
+     "url": "https://hoopthink.net/the-24/2026-12-08/#s-indiana-moves-to-11-0-with-a-20-point-road-win",
+     "tags": [
+      "iubb"
+     ]
+    }
+   ]
   },
   "kansas": {
    "name": "Kansas",
@@ -773,6 +783,16 @@
   "michigan": {
    "name": "Michigan",
    "NCAAW": [
+    {
+     "date": "2026-12-08",
+     "title": "Swords Goes for 36 and No. 2 Michigan Wins by 76",
+     "kicker": "NCAAW · Ann Arbor, Mich.",
+     "url": "https://hoopthink.net/the-24/2026-12-08/#s-swords-goes-for-36-and-no-2-michigan-wins-by-76",
+     "tags": [
+      "Syla Swords",
+      "Women's Basketball"
+     ]
+    },
     {
      "date": "2026-12-01",
      "title": "Michigan Moves to 8-0",
