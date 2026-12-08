@@ -12,7 +12,7 @@
         {
           "title": "Browse all content",
           "href": "/the-playbook/"
-        }
+        }, {"title": "The HoopThink Index", "href": "/hoopthink-index/"}
       ],
       "index_exists": true
     },
