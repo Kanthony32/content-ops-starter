@@ -12,7 +12,11 @@
         {
           "title": "Browse all content",
           "href": "/the-playbook/"
-        }, {"title": "The HoopThink Index", "href": "/hoopthink-index/"}
+        },
+        {
+          "title": "The HoopThink Index",
+          "href": "/hoopthink-index/"
+        }
       ],
       "index_exists": true
     },
@@ -67,11 +71,22 @@
       "dek": "The money, structure and strategy shaping college and grassroots sports: revenue sharing, NIL, and how programs are built to pay for it.",
       "powered_by": "Westview Market Intelligence",
       "articles": [
+        "/sneaker-war-2027/",
         "/duke-nike-stay-duke/",
         "/three-systems-college-basketball/",
         "/players-era-different-future/",
         "/tennessee-cba-term-sheet/",
         "/kentucky-champions-blue-llc/"
+      ]
+    },
+    {
+      "slug": "market-intelligence",
+      "name": "Market Intelligence",
+      "path": "/market-intelligence/",
+      "short": "Westview's read on the business of the game.",
+      "dek": "Westview Market Intelligence: agency moves, NIL deals, women's basketball partnerships and grassroots business, with our read on each.",
+      "articles": [
+        "/market-intelligence/issue-5/"
       ]
     },
     {
@@ -125,6 +140,13 @@
     }
   ],
   "articles": {
+    "/sneaker-war-2027/": {
+      "title": "One Player, Three Logos: The New Math of Elite Girls' Basketball",
+      "dek": "The travel jersey, the personal shoe deal and the college uniform used to read like one pipeline. At the top of the Class of 2027, they are becoming three separate decisions.",
+      "img": "/img/sneaker-war/banner.jpg",
+      "alt": "Ivanna Wilson Manyacka shooting for USA Basketball beside Sydney Savoury finishing a layup",
+      "label": "Sports Business"
+    },
     "/three-systems-college-basketball/": {
       "title": "The Three Systems Running College Basketball",
       "dek": "One is a model. One is a bill. One is the law you’re signing under today. If you can’t tell them apart, you can’t tell what a recruiting promise is actually worth.",
@@ -257,6 +279,13 @@
       "img": "/img/duke-nike/banner.jpg",
       "alt": "Nike swoosh above the Duke logo on a blue background",
       "label": "Sports Business"
+    },
+    "/market-intelligence/issue-5/": {
+      "title": "The Sneaker War Has Reached the Top of the Girls' Board",
+      "dek": "Westview Market Intelligence, Issue #5: three footwear companies, the Class of 2027, and the week's moves in agencies, women's basketball partnerships and Washington.",
+      "img": "/img/market-intelligence/banner.jpg",
+      "alt": "Ivanna Wilson Manyacka shooting for USA Basketball beside Sydney Savoury finishing a layup",
+      "label": "Market Intelligence · Issue 5"
     }
   }
 }
