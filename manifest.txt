@@ -171,6 +171,7 @@ site/img/mvp/hands-ball.jpg
 site/img/mvp/og.jpg
 site/img/mvp/sideline-shoes.jpg
 site/img/mvp/timeout-huddle.jpg
+site/img/nil-market/price-vs-production-banner.jpg
 site/img/nil/does-your-school-pay.jpg
 site/img/nil/nil-explained-for-families.jpg
 site/img/og.jpg
@@ -233,6 +234,7 @@ site/market-intelligence/issue-5/index.html
 site/minimum-viable-production/index.html
 site/nil-explained-for-families/index.html
 site/players-era-different-future/index.html
+site/price-is-not-production/index.html
 site/recruiting/index.html
 site/shell-drill-daily-vitamin/index.html
 site/site.css

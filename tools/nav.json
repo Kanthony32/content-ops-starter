@@ -72,6 +72,7 @@
       "dek": "The money, structure and strategy shaping college and grassroots sports: revenue sharing, NIL, and how programs are built to pay for it.",
       "powered_by": "Westview Market Intelligence",
       "articles": [
+        "/price-is-not-production/",
         "/sneaker-war-2027/",
         "/duke-nike-stay-duke/",
         "/three-systems-college-basketball/",
@@ -294,6 +295,13 @@
       "img": "/img/market-intelligence/banner.jpg",
       "alt": "Ivanna Wilson Manyacka shooting for USA Basketball beside Sydney Savoury finishing a layup",
       "label": "Market Intelligence · Issue 5"
+    },
+    "/price-is-not-production/": {
+      "title": "Price Is Not Production: The NIL Market’s Biggest Valuations Against the Box Score",
+      "dek": "A $3 million forward is outscoring both $6 million players by 11 or more points a game. Five NIL valuations, tested against the box score.",
+      "img": "/img/nil-market/price-vs-production-banner.jpg",
+      "alt": "HoopThink graphic: Price is not production. Murauskas $3M, 26.4 PPG; Momcilovic $6M, 14.8 PPG; Bidunga $6M, 12.9 PPG.",
+      "label": "Sports Business"
     }
   }
 }
