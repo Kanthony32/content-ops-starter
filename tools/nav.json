@@ -27,6 +27,7 @@
       "short": "Film, analytics and the decisions behind the game.",
       "dek": "How the game works, read the way a scout reads it. Film breakdowns, analytics and the decisions behind what happens on the floor.",
       "articles": [
+        "/race-to-50-trap-numbers/",
         "/hidalgo-vs-blakes-ii/",
         "/shell-drill-daily-vitamin/",
         "/ball-screen-footwork/",
@@ -142,6 +143,13 @@
     }
   ],
   "articles": {
+    "/race-to-50-trap-numbers/": {
+      "title": "Race to 50: Trap Numbers",
+      "dek": "Free throws under pressure, with math, decisions and intentional misses. Game shots, game spots, game speed, plus game brain. 🏀",
+      "img": "/img/film-room/race-to-50-banner.jpg",
+      "alt": "HoopThink graphic: Drill 11, Race to 50: Trap Numbers. First to 50 wins. Stay off 7 and 13.",
+      "label": "Film Room"
+    },
     "/sneaker-war-2027/": {
       "title": "One Player, Three Logos: The New Math of Elite Girls' Basketball",
       "dek": "The travel jersey, the personal shoe deal and the college uniform used to read like one pipeline. At the top of the Class of 2027, they are becoming three separate decisions.",

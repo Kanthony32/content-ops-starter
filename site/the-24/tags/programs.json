@@ -1,6 +1,6 @@
 {
  "source": "The 24 · HoopThink",
- "updated": "2026-12-08",
+ "updated": "2026-12-11",
  "tags_page": "https://hoopthink.net/the-24/tags/",
  "programs": {
   "alabama": {
@@ -266,6 +266,15 @@
    ],
    "NCAAM": [
     {
+     "date": "2026-12-09",
+     "title": "Duke's Youngest Player Leads the Second-Half Separation",
+     "kicker": "NCAAM · New York",
+     "url": "https://hoopthink.net/the-24/2026-12-09/#s-dukes-youngest-player-leads-the-second-half-separation",
+     "tags": [
+      "Blue Devils"
+     ]
+    },
+    {
      "date": "2026-12-02",
      "title": "No. 13 Duke Beats No. 3 Florida 74-63 as Cayden Boozer Scores a Career-High 25",
      "kicker": "NCAAM · Gainesville, Fla.",
@@ -375,6 +384,15 @@
    "NCAAW": [],
    "NCAAM": [
     {
+     "date": "2026-12-09",
+     "title": "Thomas Scores All 26 After Halftime as No. 1 Houston Stays Perfect",
+     "kicker": "NCAAM · New York",
+     "url": "https://hoopthink.net/the-24/2026-12-09/#s-thomas-scores-all-26-after-halftime-as-no-1-houston-stays-pe",
+     "tags": [
+      "Jimmy V Classic"
+     ]
+    },
+    {
      "date": "2026-11-30",
      "title": "No. 1 Houston Moves to 8-0; Creighton Beats Gonzaga in OT",
      "kicker": "NCAAM · Also",
@@ -451,6 +469,13 @@
    ],
    "NCAAM": [
     {
+     "date": "2026-12-10",
+     "title": "NCAA Asks an Appeals Court to Sit Kaufman-Renn",
+     "kicker": "NCAAM · Kansas",
+     "url": "https://hoopthink.net/the-24/2026-12-10/#s-ncaa-asks-an-appeals-court-to-sit-kaufman-renn",
+     "tags": []
+    },
+    {
      "date": "2026-11-20",
      "title": "No. 8 Houston 92, No. 11 Kansas 83: The Cougars Make Their Case for No. 1",
      "kicker": "NCAAM · Las Vegas",
@@ -488,7 +513,18 @@
   },
   "kentucky": {
    "name": "Kentucky",
-   "NCAAW": [],
+   "NCAAW": [
+    {
+     "date": "2026-12-10",
+     "title": "Collins Drives It, and Kentucky Is 11-0",
+     "kicker": "NCAAW · Lexington, Ky.",
+     "url": "https://hoopthink.net/the-24/2026-12-10/#s-collins-drives-it-and-kentucky-is-11-0",
+     "tags": [
+      "Louisville",
+      "Women's Basketball"
+     ]
+    }
+   ],
    "NCAAM": [
     {
      "date": "2026-12-03",
@@ -573,6 +609,16 @@
   "louisville": {
    "name": "Louisville",
    "NCAAW": [
+    {
+     "date": "2026-12-10",
+     "title": "Collins Drives It, and Kentucky Is 11-0",
+     "kicker": "NCAAW · Lexington, Ky.",
+     "url": "https://hoopthink.net/the-24/2026-12-10/#s-collins-drives-it-and-kentucky-is-11-0",
+     "tags": [
+      "Kentucky",
+      "Women's Basketball"
+     ]
+    },
     {
      "date": "2026-11-30",
      "title": "Louisville Reaches 11-0; UCLA Holds Off Penn",
@@ -921,6 +967,24 @@
    "name": "Notre Dame",
    "NCAAW": [
     {
+     "date": "2026-12-10",
+     "title": "Down 11, Notre Dame Went 7-for-7 From Three in the Third and Beat UConn",
+     "kicker": "NCAAW · South Bend, Ind.",
+     "url": "https://hoopthink.net/the-24/2026-12-10/#s-down-11-notre-dame-went-7-for-7-from-three-in-the-third-and",
+     "tags": [
+      "Hannah Hidalgo",
+      "UConn",
+      "Women's Basketball"
+     ]
+    },
+    {
+     "date": "2026-12-10",
+     "title": "Freshman Jenica Lewis Scores a Career-High 22",
+     "kicker": "NCAAW · Notre Dame",
+     "url": "https://hoopthink.net/the-24/2026-12-10/#s-freshman-jenica-lewis-scores-a-career-high-22",
+     "tags": []
+    },
+    {
      "date": "2026-12-04",
      "title": "Hidalgo: 29 Points, 10 Steals, 8 Assists",
      "kicker": "NCAAW · Nashville",
@@ -1128,7 +1192,18 @@
      ]
     }
    ],
-   "NCAAM": []
+   "NCAAM": [
+    {
+     "date": "2026-12-10",
+     "title": "Rutgers Beats Defending National Champion Michigan",
+     "kicker": "NCAAM · Piscataway, N.J.",
+     "url": "https://hoopthink.net/the-24/2026-12-10/#s-rutgers-beats-defending-national-champion-michigan",
+     "tags": [
+      "B1G",
+      "Michigan"
+     ]
+    }
+   ]
   },
   "saint-louis": {
    "name": "Saint Louis",
@@ -1290,6 +1365,16 @@
    "name": "Tennessee",
    "NCAAW": [
     {
+     "date": "2026-12-09",
+     "title": "Tennessee 131, NC Central 41: 42 Turnovers and 52 Points Off Them",
+     "kicker": "NCAAW · Knoxville",
+     "url": "https://hoopthink.net/the-24/2026-12-09/#s-tennessee-131-nc-central-41-42-turnovers-and-52-points-off-t",
+     "tags": [
+      "The Pipeline",
+      "Women's Basketball"
+     ]
+    },
+    {
      "date": "2026-10-28",
      "title": "Tennessee 132, Florida A&M 63 (exh.)",
      "kicker": "NCAAW · Knoxville, Tenn.",
@@ -1345,6 +1430,13 @@
    "name": "Texas",
    "NCAAW": [
     {
+     "date": "2026-12-11",
+     "title": "No. 3 Texas 104, Arkansas State 42",
+     "kicker": "NCAAW · Austin",
+     "url": "https://hoopthink.net/the-24/2026-12-11/#s-no-3-texas-104-arkansas-state-42",
+     "tags": []
+    },
+    {
      "date": "2026-11-30",
      "title": "No. 6 Texas Beats Southeast Missouri 112-40",
      "kicker": "NCAAW · Sunday",
@@ -1363,6 +1455,16 @@
     }
    ],
    "NCAAM": [
+    {
+     "date": "2026-12-11",
+     "title": "Iowa State 73, Iowa 61",
+     "kicker": "NCAAM · Iowa City",
+     "url": "https://hoopthink.net/the-24/2026-12-11/#s-iowa-state-73-iowa-61",
+     "tags": [
+      "Cyclones",
+      "NBA Rookies"
+     ]
+    },
     {
      "date": "2026-11-30",
      "title": "Vokietaitis Scores 29 as No. 7 Texas Beats Saint Mary's",
@@ -1465,6 +1567,17 @@
   "uconn": {
    "name": "UConn",
    "NCAAW": [
+    {
+     "date": "2026-12-10",
+     "title": "Down 11, Notre Dame Went 7-for-7 From Three in the Third and Beat UConn",
+     "kicker": "NCAAW · South Bend, Ind.",
+     "url": "https://hoopthink.net/the-24/2026-12-10/#s-down-11-notre-dame-went-7-for-7-from-three-in-the-third-and",
+     "tags": [
+      "Hannah Hidalgo",
+      "Notre Dame",
+      "Women's Basketball"
+     ]
+    },
     {
      "date": "2026-12-03",
      "title": "Mikaylah Williams Goes 30 and 10, LSU Is 10-0",

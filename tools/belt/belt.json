@@ -178,11 +178,18 @@
       "away": "Phoenix Suns",
       "home_score": 121,
       "away_score": 110
+    },
+    {
+      "date": "2026-12-10",
+      "home": "LA Clippers",
+      "away": "Houston Rockets",
+      "home_score": 113,
+      "away_score": 127
     }
   ],
   "next": {
-    "start": "2026-12-10T22:30:00-05:00",
-    "home": "LA Clippers",
+    "start": "2026-12-13T18:00:00-05:00",
+    "home": "Chicago Bulls",
     "away": "Houston Rockets"
   },
   "updated": "2026-11-16"
