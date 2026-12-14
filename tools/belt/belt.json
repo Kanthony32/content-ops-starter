@@ -185,12 +185,19 @@
       "away": "Houston Rockets",
       "home_score": 113,
       "away_score": 127
+    },
+    {
+      "date": "2026-12-13",
+      "home": "Chicago Bulls",
+      "away": "Houston Rockets",
+      "home_score": 115,
+      "away_score": 107
     }
   ],
   "next": {
-    "start": "2026-12-13T18:00:00-05:00",
+    "start": "2026-12-14T20:00:00-05:00",
     "home": "Chicago Bulls",
-    "away": "Houston Rockets"
+    "away": "Miami Heat"
   },
   "updated": "2026-11-16"
 }

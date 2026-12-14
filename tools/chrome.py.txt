@@ -21,6 +21,16 @@ THEME_JS = ('<script>!function(){var d=document.documentElement;try{var t=localS
 HEAD = ("<!--HT:HEAD-->" + THEME_JS +
         '<link rel="stylesheet" href="/site.css"><script src="/site.js" defer></script><!--/HT:HEAD-->')
 
+# The daily feed (The 24 and Live) opens on the black background whatever the device setting is.
+# A reader's own sun/moon choice still wins. Keil, Dec. 14, 2026.
+FEED_HEAD = HEAD.replace('t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";',
+                         't="dark";')
+assert FEED_HEAD != HEAD
+
+
+def is_feed(s, kind):
+    return kind in ("live", "edition") or bool(re.search(r'rel="canonical" href="https://hoopthink\.net/(?:the-24|live)/', s))
+
 SUN = ('<svg class="ic-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" '
        'stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>')
 MOON = ('<svg class="ic-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" '
@@ -96,15 +106,18 @@ def _swap(s, tag, block):
 def apply(s):
     """Return the page with shared chrome applied. Idempotent."""
     kind = kind_of(s)
+    if kind == "edition":
+        s = single_byline(s)
     # <html data-kind>
     if re.search(r"<html[^>]*data-kind=", s):
         s = re.sub(r'(<html[^>]*?)\sdata-kind="[^"]*"', rf'\1 data-kind="{kind}"', s, count=1)
     else:
         s = re.sub(r"<html", f'<html data-kind="{kind}"', s, count=1)
     # head
-    s, ok = _swap(s, "HEAD", HEAD)
+    head = FEED_HEAD if is_feed(s, kind) else HEAD
+    s, ok = _swap(s, "HEAD", head)
     if not ok:
-        s = s.replace("</head>", HEAD + "</head>", 1)
+        s = s.replace("</head>", head + "</head>", 1)
     # header
     hdr, ftr = header_html(), footer_html()
     s, ok = _swap(s, "HEADER", hdr)
@@ -343,8 +356,99 @@ def build_hub(site):
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)
 
 
+# ---------- standard rules (tools/rules.txt) ----------
+BYLINE = '<p class="byline">By Westview Staff</p>'
+TOP_BYLINE = '<p class="byline mast-by" style="text-align:center;margin-top:8px">By Westview Staff</p>'
+
+
+def single_byline(s):
+    """One byline at the top of an edition, none under the headlines."""
+    if BYLINE not in s:
+        return s
+    t = s.replace(BYLINE, "")
+    if "mast-by" not in t:
+        t, n = re.subn(r'(<div class="dateline">.*?</div>)', lambda m: m.group(1) + "\n    " + TOP_BYLINE, t, count=1, flags=re.S)
+        if not n:
+            return s
+    return t
+
+
+def _read(site, rel):
+    with open(os.path.join(site, rel), encoding="utf-8") as f:
+        return f.read()
+
+
+def build_latest(site):
+    """Put the newest of the three daily updates (morning, noon, evening) on top of The 24 page and the homepage."""
+    found = []  # (date, hour, label, href, img, headline_html)
+    rows = _archive_rows(site, "the-24/index.html", "THE24:LIST:START", "THE24:LIST:END", 1)
+    if rows:
+        href, label, head = rows[0]
+        date = href.strip("/").split("/")[-1]
+        no = re.search(r"No\. (\d+)", label).group(1)
+        found.append((date, 6, "Morning edition", href, f"{href}cards/the-24-{no}-banner.jpg", head))
+    lrows = _archive_rows(site, "live/index.html", "LIVE:LIST:START", "LIVE:LIST:END", 1)
+    if lrows:
+        href, _, head = lrows[0]
+        date = href.strip("/").split("/")[-1]
+        page = _read(site, f"live/{date}/index.html")
+        m = re.search(r'"dateModified": "[\d-]+T(\d\d)', page)
+        hour = int(m.group(1)) if m else 12
+        label, anchor = ("Noon update", "noon") if hour < 15 else ("Evening update", "6pm" if 'id="u-6pm"' in page else "5pm")
+        if hour >= 11:  # a morning-only Live day never displaces the morning edition
+            found.append((date, hour, label, f"{href}#u-{anchor}", f"{href}live-banner.jpg", head))
+    if not found:
+        return
+    found.sort(reverse=True)
+    date, _, label, href, img, head = found[0]
+    y, mo, d = (int(x) for x in date.split("-"))
+    mon = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."][mo - 1]
+    day = f"{mon} {d}, {y}"
+    links = []
+    if os.path.exists(os.path.join(site, "the-24", date, "index.html")):
+        links.append(f'<a href="/the-24/{date}/">Morning</a>')
+    if os.path.exists(os.path.join(site, "live", date, "index.html")):
+        page = _read(site, f"live/{date}/index.html")
+        for slot, name in (("noon", "Noon"), ("5pm", "Evening"), ("6pm", "Evening")):
+            if f'id="u-{slot}"' in page:
+                links.append(f'<a href="/live/{date}/#u-{slot}">{name}</a>')
+    block = f"""      <!-- THE24:LATEST:START -->
+      <a class="card" href="{href}">
+        <img src="{img}" alt="The 24, {day}: {head}" width="1600" height="900">
+        <div>
+          <p class="label">The 24 · {label} · {day}</p>
+          <h2>{head}</h2>
+          <p>Everything that happened in basketball in the last 24 hours. Three updates every weekday: morning, noon and evening.</p>
+          <span class="more">Read the newest update →</span>
+        </div>
+      </a>
+      <p><b>{day}:</b> {" · ".join(links)}</p>
+      <!-- THE24:LATEST:END -->"""
+    p = os.path.join(site, "the-24", "index.html")
+    t = _read(site, "the-24/index.html")
+    t2, n = re.subn(r"      <!-- THE24:LATEST:START -->.*?<!-- THE24:LATEST:END -->", lambda m: block, t, flags=re.S)
+    if n == 1 and t2 != t:
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(t2)
+    # homepage: newest card first (both publishers edit these blocks in place, so order is free)
+    h = _read(site, "index.html")
+    pats = {k: re.compile(rf"      <!-- {k}:HOME:START -->.*?<!-- {k}:HOME:END -->\n", re.S) for k in ("THE24", "LIVE")}
+    a, b = pats["THE24"].search(h), pats["LIVE"].search(h)
+    if not (a and b):
+        return
+    first, second = (a, b) if label.startswith("Morning") else (b, a)
+    if first.start() > second.start():
+        h = h[:second.start()] + first.group(0) + second.group(0) + h[first.end():]
+        with open(os.path.join(site, "index.html"), "w", encoding="utf-8") as f:
+            f.write(h)
+
+
 def apply_all(site):
     build_sections(site)
+    try:  # must never block a publish
+        build_latest(site)
+    except Exception as e:  # noqa
+        print("WARNING: newest-update card NOT rebuilt:", e, file=sys.stderr)
     try:  # the hub must never block a daily publish
         build_hub(site)
     except Exception as e:  # noqa

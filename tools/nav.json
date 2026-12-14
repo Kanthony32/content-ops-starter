@@ -131,13 +131,21 @@
       "slug": "the-belt",
       "name": "The Belt",
       "path": "/the-belt/",
-      "short": "The NBA championship belt, defended every night.",
+      "short": "The NBA and college basketball championship belts, defended every night.",
       "index_exists": true,
       "articles": [],
       "extra": [
         {
-          "title": "Who holds the belt now",
+          "title": "NBA: who holds the belt now",
           "href": "/the-belt/"
+        },
+        {
+          "title": "College men's belt",
+          "href": "/the-belt/college-men/"
+        },
+        {
+          "title": "College women's belt",
+          "href": "/the-belt/college-women/"
         }
       ]
     }

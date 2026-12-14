@@ -11,16 +11,67 @@ Run tools/chrome.py.txt afterwards so the page gets the shared header, menu and 
   python3 -I tools/belt.py.txt build --root R [--today 2026-11-17]
   python3 -I tools/belt.py.txt status --root R
 
+Add --league ncaam or --league ncaaw before the command (e.g. `--league ncaaw build --root R`) for the college belts.
+College games add --neutral for neutral sites; college data lives in tools/belt/belt-ncaam.json and belt-ncaaw.json.
+
 Rules: the defending champion starts the season with the belt. The holder defends in every
 counting game (regular season, NBA Cup group and knockout games, play-in, playoffs).
 Preseason, All-Star and the NBA Cup final do not count. Win = keep, loss = belt changes hands.
 Stored as .py.txt because the Site Source artifact won't hold .py files. Python runs it fine.
 """
-import argparse, datetime as dt, html, json, os, sys
+import argparse, datetime as dt, html, json, os, re, sys
 from zoneinfo import ZoneInfo
 
 E = html.escape
 ET = ZoneInfo("America/New_York")
+
+def _nba_rules(data):
+    return [f"The defending NBA champion starts the season with the belt. For {data['season']}, that's the {data['start_holder']}.",
+            "The holder defends it in every game that counts: regular season, NBA Cup group and knockout games, the play-in and the playoffs.",
+            "Preseason, the All-Star Game and the NBA Cup final don't count.",
+            "Win and you keep it. Lose and the belt changes hands immediately. There are no draws.",
+            "Season-reset mode: the lineage starts over each year with the new champion."]
+
+
+def _college_rules(who):
+    def f(data):
+        return [f"The reigning {who} national champion starts the season with the belt. For {data['season']}, that's {data['start_holder']}. The belt goes on the line in the champion's first Division I game.",
+                "The holder defends it in every Division I game: regular season, in-season events, conference tournaments and the NCAA Tournament.",
+                "Exhibitions and games against non-Division I teams don't count.",
+                "Win and you keep it. Lose and the belt changes hands immediately. Neutral-site, home and road games all count the same. There are no draws.",
+                "Season-reset mode: the lineage starts over each year with the new national champion."]
+    return f
+
+
+LEAGUES = {
+    "nba": dict(file="belt.json", out="the-belt", url="/the-belt/", og="/img/belt/the-belt-og.jpg", validate=True,
+                h1="The NBA Championship Belt", belt_name="NBA Championship Belt", plate_top="NBA CHAMPIONSHIP", plate_side="NBA",
+                desc="Boxing rules for the NBA. The champion starts the season with the belt, and every game is a title defense. Win and you keep it. Lose and it's gone, that night.",
+                lives="The belt lives in", tags="#NBABelt #TheBelt #HoopThink", rules=_nba_rules,
+                title="The Belt: The NBA Championship Belt Lives in {city} | Hoop Think",
+                meta="HoopThink's lineal NBA championship belt for {season}. {team} {verb} it after {n} transfers this season. Full lineage, defenses and leaders, updated daily.",
+                owner="the", unit="game", champ="NBA"),
+    "ncaam": dict(file="belt-ncaam.json", out="the-belt/college-men", url="/the-belt/college-men/", og="/img/belt/ncaam-belt.jpg", validate=False,
+                  h1="The Men's College Basketball Belt", belt_name="Men's College Basketball Championship Belt", plate_top="COLLEGE MEN'S", plate_side="D-I",
+                  desc="Boxing rules for college hoops. The national champion starts the season with the belt, and every Division I game is a title defense. Win and you keep it. Lose and it's gone, that night.",
+                  lives="The belt lives at", tags="#CollegeHoopsBelt #TheBelt #HoopThink #CBB", rules=_college_rules("men's"),
+                  title="The Belt: The Men's College Basketball Belt Lives at {city} | Hoop Think",
+                  meta="HoopThink's lineal men's college basketball belt for {season}. {team} {verb} it after {n} transfers this season. Full lineage, defenses and leaders, updated daily.",
+                  owner="", unit="game", champ="college men's"),
+    "ncaaw": dict(file="belt-ncaaw.json", out="the-belt/college-women", url="/the-belt/college-women/", og="/img/belt/ncaaw-belt.jpg", validate=False,
+                  h1="The Women's College Basketball Belt", belt_name="Women's College Basketball Championship Belt", plate_top="COLLEGE WOMEN'S", plate_side="D-I",
+                  desc="Boxing rules for women's college hoops. The national champion starts the season with the belt, and every Division I game is a title defense. Win and you keep it. Lose and it's gone, that night.",
+                  lives="The belt lives at", tags="#WomensCollegeHoopsBelt #TheBelt #HoopThink #WBB", rules=_college_rules("women's"),
+                  title="The Belt: The Women's College Basketball Belt Lives at {city} | Hoop Think",
+                  meta="HoopThink's lineal women's college basketball belt for {season}. {team} {verb} it after {n} transfers this season. Full lineage, defenses and leaders, updated daily.",
+                  owner="", unit="game", champ="college women's"),
+}
+LG = LEAGUES["nba"]
+
+COLLEGE = {  # school: (primary, secondary), plain colors, no logos
+    "Michigan": ("#00274C", "#FFCB05"), "UConn": ("#0E1F4D", "#9AA3B2"), "Arizona": ("#CC0033", "#003366"),
+    "St. John's": ("#BA0C2F", "#E6E6E6"), "Alabama": ("#9E1B32", "#E6E6E6"), "UCLA": ("#2774AE", "#FFD100"),
+}
 
 TEAMS = {  # name: (primary, secondary, short)
     "Atlanta Hawks": ("#C8102E", "#FDB927", "ATL"), "Boston Celtics": ("#007A33", "#BA9653", "BOS"),
@@ -45,10 +96,14 @@ CITY = {"Golden State Warriors": "Golden State", "LA Clippers": "LA", "Los Angel
 
 
 def nick(t):
+    if t not in TEAMS:
+        return t
     return {"Philadelphia 76ers": "76ers", "Portland Trail Blazers": "Trail Blazers"}.get(t, t.split()[-1])
 
 
 def city(t):
+    if t not in TEAMS:
+        return t
     return CITY.get(t, " ".join(t.split()[:-1]))
 
 
@@ -62,7 +117,7 @@ def fmt(s, year=True):
 
 
 def load(root):
-    p = os.path.join(root, "tools", "belt", "belt.json")
+    p = os.path.join(root, "tools", "belt", LG["file"])
     return p, json.load(open(p, encoding="utf-8"))
 
 
@@ -82,13 +137,14 @@ def reigns(data):
         opp = a if cur["team"] == h else h
         mine, theirs = (hs, as_) if cur["team"] == h else (as_, hs)
         home = cur["team"] == h
+        neu = bool(g.get("neutral"))
         if mine > theirs:
-            cur["defenses"].append({"date": g["date"], "opp": opp, "score": f"{mine}-{theirs}", "home": home})
+            cur["defenses"].append({"date": g["date"], "opp": opp, "score": f"{mine}-{theirs}", "home": home, "neutral": neu})
         else:
             cur["lost"], cur["lost_to"], cur["lost_score"] = g["date"], opp, f"{mine}-{theirs}"
             cur = {"n": len(out), "team": opp, "won": g["date"], "beat": cur["team"], "score": f"{theirs}-{mine}",
                    "defenses": [], "lost": None, "lost_to": None, "lost_score": None, "start": False,
-                   "won_home": not home}
+                   "won_home": not home, "won_neutral": neu}
             out.append(cur)
     return out
 
@@ -102,7 +158,7 @@ def days(r, today):
 def cmd_add(a):
     p, data = load(a.root)
     for t in (a.home, a.away):
-        if t not in TEAMS:
+        if LG["validate"] and t not in TEAMS:
             raise SystemExit(f"unknown team {t!r}; use the full name, e.g. 'Miami Heat'")
     if a.home_score == a.away_score:
         raise SystemExit("NBA games have no draws")
@@ -115,8 +171,10 @@ def cmd_add(a):
         return
     if d(a.date) < d(last):
         raise SystemExit(f"{a.date} is before the last recorded belt game ({last})")
-    data["games"].append({"date": a.date, "home": a.home, "away": a.away,
-                          "home_score": a.home_score, "away_score": a.away_score})
+    g = {"date": a.date, "home": a.home, "away": a.away, "home_score": a.home_score, "away_score": a.away_score}
+    if getattr(a, "neutral", False):
+        g["neutral"] = True
+    data["games"].append(g)
     save(p, data)
     now = reigns(data)[-1]["team"]
     print(("BELT RETAINED: " if now == holder else "NEW CHAMPION: ") + now)
@@ -128,13 +186,17 @@ def cmd_next(a):
         data["next"] = None
     else:
         for t in (a.home, a.away):
-            if t not in TEAMS:
+            if LG["validate"] and t not in TEAMS:
                 raise SystemExit(f"unknown team {t!r}")
         holder = reigns(data)[-1]["team"]
         if holder not in (a.home, a.away):
             raise SystemExit(f"next game must involve the holder, {holder}")
         dt.datetime.fromisoformat(a.start)
         data["next"] = {"start": a.start, "home": a.home, "away": a.away}
+        if getattr(a, "neutral", False):
+            data["next"]["neutral"] = True
+        if getattr(a, "venue", None):
+            data["next"]["venue"] = a.venue
     save(p, data)
     print("next set:", data["next"])
 
@@ -152,6 +214,10 @@ CSS = """<style>
 .belt-page{--gold:#C9A227;--gold-hi:#F2D27A}
 .bt-intro{padding:44px 0 26px}
 .bt-intro .desc{font-size:19px;max-width:40em}
+.bt-switch{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.bt-switch a{font-family:BST;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--white);border:1.5px solid var(--line);border-radius:3px;padding:10px 16px;min-height:42px;display:inline-flex;align-items:center}
+.bt-switch a[aria-current=page]{background:var(--gold);border-color:var(--gold);color:#1a1206}
+.bt-spons{font-family:BST;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:14px 0 0}.bt-spons b{color:var(--gold-hi)}
 .bt-hero{padding:8px 0 40px}
 .bt-hero .wrap{display:grid;gap:22px}
 .bt-card{background:var(--panel);border-top:4px solid var(--gold);padding:24px 22px;min-width:0}
@@ -268,12 +334,12 @@ JS = """<script>
 
 
 def chip(t):
-    c1, c2, _ = TEAMS.get(t, ("#888", "#fff", "NBA"))
+    c1, c2, _ = TEAMS.get(t) or (*COLLEGE.get(t, ("#6b6560", "#c9c4bd")), "CBB")
     return f'<span class="chip" style="background:linear-gradient(135deg,{c1} 50%,{c2} 50%)" aria-hidden="true"></span>'
 
 
-def vs(home):
-    return "vs" if home else "at"
+def vs(home, neutral=False):
+    return "vs" if (home or neutral) else "at"
 
 
 def build(root, today):
@@ -294,7 +360,8 @@ def build(root, today):
         kind = "Belt retained" if w == cur["team"] and cur["won"] != last["date"] else "Belt changed hands"
         latest = (f'<p class="bt-latest"><b>Latest:</b> {fmt(last["date"], False)}, {E(w)} {ws}, {E(l)} {ls}. {kind}.</p>')
 
-    since = ("Started the season with the belt as " + E(data["start_note"])) if cur["start"] else (
+    THE = "the " if LG["owner"] else ""
+    since = ("Started the season with the belt as " + E(data["start_note"].rstrip("."))) if cur["start"] else (
         f'Since {fmt(cur["won"])}. Took it from the {E(cur["beat"])}, {cur["score"]}.')
 
     # next defense
@@ -306,15 +373,15 @@ def build(root, today):
         tm = st.strftime("%I:%M %p").lstrip("0")
         nxt_html = f"""<div class="bt-card bt-next">
         <p class="bt-eyebrow">Next defense · {E(label)}</p>
-        <h2>{chip(cur["team"])}{E(nick(cur["team"]))} {vs(home)} {chip(opp)}{E(nick(opp))}</h2>
-        <p class="when">{st:%a}, {st:%b} {st.day} · {tm} ET · {"in " + E(city(cur["team"])) if home else "in " + E(city(opp))}</p>
+        <h2>{chip(cur["team"])}{E(nick(cur["team"]))} {vs(home, nxt.get("neutral"))} {chip(opp)}{E(nick(opp))}</h2>
+        <p class="when">{st:%a}, {st:%b} {st.day} · {tm} ET · {E(nxt["venue"]) if nxt.get("venue") else ("in " + E(city(cur["team"])) if home else "in " + E(city(opp)))}</p>
         <div class="bt-clock" id="bt-clock" data-start="{E(nxt["start"])}" aria-label="Countdown to tip-off">
           <div hidden><b data-u="d">0</b><span>DAYS</span></div><div><b data-u="h">--</b><span>HRS</span></div><div><b data-u="m">--</b><span>MIN</span></div><div><b data-u="s">--</b><span>SEC</span></div>
         </div>
         <p class="bt-upd" id="bt-clock-msg" hidden>Tipped off. The result posts here by 4 AM ET.</p>
         <ul class="bt-if">
           <li><b>{E(nick(cur["team"]))} win:</b> belt retained, defense No. {len(cur["defenses"]) + 1}.</li>
-          <li><b>{E(nick(cur["team"]))} lose:</b> the belt goes to the {E(opp)}.</li>
+          <li><b>{E(nick(cur["team"]))} lose:</b> the belt goes to {LG["owner"] + " " if LG["owner"] else ""}{E(opp)}.</li>
         </ul>
       </div>"""
     else:
@@ -326,10 +393,10 @@ def build(root, today):
     for r in reversed(R):
         teams = {r["team"]} | ({r["beat"]} if r["beat"] else set()) | ({r["lost_to"]} if r["lost_to"] else set()) | {x["opp"] for x in r["defenses"]}
         c1 = TEAMS.get(r["team"], ("#888",))[0]
-        won = (f'Started the season with the belt ({E(data["start_note"])})' if r["start"]
-               else f'Won {fmt(r["won"])} {vs(r.get("won_home", True))} {E(r["beat"])}, {r["score"]}')
+        won = (f'Started the season with the belt ({E(data["start_note"].rstrip("."))})' if r["start"]
+               else f'Won {fmt(r["won"])} {vs(r.get("won_home", True), r.get("won_neutral"))} {E(r["beat"])}, {r["score"]}')
         end = (f'Lost {fmt(r["lost"])} to the {E(r["lost_to"])}, {r["lost_score"]}' if r["lost"] else "Still holding")
-        dfs = "".join(f'<li>{fmt(x["date"], False)} {vs(x["home"])} {E(nick(x["opp"]))} <b>W {x["score"]}</b></li>' for x in r["defenses"])
+        dfs = "".join(f'<li>{fmt(x["date"], False)} {vs(x["home"], x.get("neutral"))} {E(nick(x["opp"]))} <b>W {x["score"]}</b></li>' for x in r["defenses"])
         nd = len(r["defenses"])
         items += (f'<li class="reign{" now" if not r["lost"] else ""}" style="--c1:{c1}" data-teams="{E("|".join(sorted(teams)))}">'
                   f'<div class="reign-top"><span class="reign-n">{r["n"]:02d}</span><h3>{chip(r["team"])}{E(r["team"])}</h3>'
@@ -371,28 +438,34 @@ def build(root, today):
     opts = "".join(f'<option value="{E(t)}">{E(t)}</option>' for t in involved)
 
     # share-ready post
-    tags = f"#NBABelt #TheBelt #HoopThink #{TEAMS[cur['team']][2]}"
+    tags = LG["tags"] + " #" + (TEAMS[cur["team"]][2] if cur["team"] in TEAMS else re.sub(r"\W", "", cur["team"]))
     if last:
         h, a, hs, as_ = last["home"], last["away"], last["home_score"], last["away_score"]
         w, l, ws, ls = (h, a, hs, as_) if hs > as_ else (a, h, as_, hs)
         if cur["won"] == last["date"] and not cur["start"]:
-            post = (f"🏆 NEW CHAMPION: The {w} beat the {l} {ws}-{ls} and take the NBA Championship Belt. "
+            post = (f"🏆 NEW CHAMPION: {THE}{w} beat {THE}{l} {ws}-{ls} and take the {LG['belt_name']}. "
                     f"Transfer No. {transfers} of the {data['season']} season.")
         else:
-            post = (f"🏆 BELT RETAINED: The {w} beat the {l} {ws}-{ls}. Defense No. {len(cur['defenses'])} "
+            post = (f"🏆 BELT RETAINED: {THE}{w} beat {THE}{l} {ws}-{ls}. Defense No. {len(cur['defenses'])} "
                     f"of this reign, {held} days and counting.")
     else:
-        post = f"🏆 The {cur['team']} open the {data['season']} season holding the NBA Championship Belt."
+        post = f"🏆 {THE}{cur['team']} open the {data['season']} season holding the {LG['belt_name']}."
     if nxt:
         st = dt.datetime.fromisoformat(nxt["start"]).astimezone(ET)
         opp = nxt["away"] if nxt["home"] == cur["team"] else nxt["home"]
-        post += f"\n\n⏭️ Next defense: {st:%a} {st:%b} {st.day} {vs(nxt['home'] == cur['team'])} the {opp}."
-    post += f"\n\n📊 Full lineage: hoopthink.net/the-belt/\n\n{tags}"
+        post += f"\n\n⏭️ Next defense: {st:%a} {st:%b} {st.day} {vs(nxt['home'] == cur['team'], nxt.get('neutral'))} {THE}{opp}."
+    post += f"\n\n📊 Full lineage: hoopthink.net{LG['url']}\n\n{tags}"
 
     upd = (f'Updated through {fmt(last["date"])}.' if last else "Season not started.") + " The tracker updates every day at 4 AM ET."
-    title = f"The Belt: The NBA Championship Belt Lives in {city(cur['team'])} | Hoop Think"
-    desc = (f"HoopThink's lineal NBA championship belt for {data['season']}. The {cur['team']} hold it after "
-            f"{transfers} transfers this season. Full lineage, defenses and leaders, updated daily.")
+    title = LG["title"].format(city=city(cur["team"]))
+    desc = LG["meta"].format(season=data["season"], team=("The " + cur["team"]) if THE else cur["team"], n=transfers, verb="hold" if THE else "holds")
+
+    sp = data.get("sponsor")
+    sponsor = (f'<p class="bt-spons">The Belt, presented by <b>{E(sp["name"])}</b></p>' if sp else "")
+    rules_html = "".join(f"          <li>{E(r)}</li>\n" for r in LG["rules"](data))
+    tabs = [("/the-belt/", "NBA"), ("/the-belt/college-men/", "College Men"), ("/the-belt/college-women/", "College Women")]
+    switch = '<nav class="bt-switch" aria-label="Choose a belt">' + "".join(
+        f'<a href="{h}"{" aria-current=page" if h == LG["url"] else ""}>{E(n)}</a>' for h, n in tabs) + "</nav>"
 
     page = f"""<!doctype html>
 <html lang="en">
@@ -401,12 +474,12 @@ def build(root, today):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
-<link rel="canonical" href="https://hoopthink.net/the-belt/">
+<link rel="canonical" href="https://hoopthink.net{LG["url"]}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://hoopthink.net/the-belt/">
+<meta property="og:url" content="https://hoopthink.net{LG["url"]}">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
-<meta property="og:image" content="https://hoopthink.net/img/belt/the-belt-og.jpg">
+<meta property="og:image" content="https://hoopthink.net{LG["og"]}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#15100E">
 <link rel="icon" type="image/png" href="/img/favicon.png">
@@ -422,17 +495,19 @@ def build(root, today):
   <section class="bt-intro">
     <div class="wrap">
       <p class="flag"><b>The Belt</b> Lineal title tracker · {E(data["season"])}</p>
-      <h1>The NBA Championship Belt</h1>
-      <p class="desc">Boxing rules for the NBA. The champion starts the season with the belt, and every game is a title defense. Win and you keep it. Lose and it's gone, that night.</p>
+      <h1>{E(LG["h1"])}</h1>
+      <p class="desc">{E(LG["desc"])}</p>
+      {switch}
+      {sponsor}
     </div>
   </section>
 
   <section class="bt-hero">
     <div class="wrap">
       <div class="bt-card">
-        <div class="strap" aria-hidden="true"><span class="plate side">★<br>NBA</span><span class="plate main"><small>NBA CHAMPIONSHIP</small><strong>BELT</strong><small>LINEAL · {E(data["season"].replace("-", "–"))}</small></span><span class="plate side">★<br>NBA</span></div>
+        <div class="strap" aria-hidden="true"><span class="plate side">★<br>{E(LG["plate_side"])}</span><span class="plate main"><small>{E(LG["plate_top"])}{"" if LG["file"] != "belt.json" else ""}</small><strong>{"BELT" if LG["file"] == "belt.json" else "BELT"}</strong><small>LINEAL · {E(data["season"].replace("-", "–"))}</small></span><span class="plate side">★<br>{E(LG["plate_side"])}</span></div>
         <p class="bt-eyebrow">Current holder</p>
-        <p class="bt-lives">The belt lives in <span>{E(city(cur["team"]))}</span></p>
+        <p class="bt-lives">{E(LG["lives"])} <span>{E(city(cur["team"]))}</span></p>
         <p class="bt-since">{chip(cur["team"])}<b style="color:var(--white)">{E(cur["team"])}</b>. {since}</p>
         <ul class="bt-stats">
           <li><b>{cur["n"]}</b><span>Reign No.</span></li>
@@ -477,12 +552,7 @@ def build(root, today):
       <div class="bt-card">
         <h2>How the belt works</h2>
         <ul>
-          <li>The defending NBA champion starts the season with the belt. For {E(data["season"])}, that's the {E(data["start_holder"])}.</li>
-          <li>The holder defends it in every game that counts: regular season, NBA Cup group and knockout games, the play-in and the playoffs.</li>
-          <li>Preseason, the All-Star Game and the NBA Cup final don't count.</li>
-          <li>Win and you keep it. Lose and the belt changes hands immediately. There are no draws.</li>
-          <li>Season-reset mode: the lineage starts over each year with the new champion.</li>
-        </ul>
+{rules_html}        </ul>
         <p class="bt-upd">{E(upd)}</p>
       </div>
       <div class="bt-card">
@@ -499,15 +569,16 @@ def build(root, today):
 </body>
 </html>
 """
-    out = os.path.join(root, "site", "the-belt")
+    out = os.path.join(root, "site", *LG["out"].split("/"))
     os.makedirs(out, exist_ok=True)
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
-    print(f"built site/the-belt/index.html: holder {cur['team']}, reign {cur['n']}, {held} days, "
+    print(f"built site/{LG['out']}/index.html: holder {cur['team']}, reign {cur['n']}, {held} days, "
           f"{len(cur['defenses'])} defenses, {transfers} transfers; next: {nxt['away'] + ' at ' + nxt['home'] if nxt else 'TBD'}")
 
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--league", choices=sorted(LEAGUES), default="nba")
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("add", "next", "build", "status"):
         s = sub.add_parser(name)
@@ -515,11 +586,15 @@ def main():
         if name == "add":
             s.add_argument("--date", required=True); s.add_argument("--home", required=True); s.add_argument("--away", required=True)
             s.add_argument("--home-score", type=int, required=True); s.add_argument("--away-score", type=int, required=True)
+            s.add_argument("--neutral", action="store_true")
         if name == "next":
             s.add_argument("--start"); s.add_argument("--home"); s.add_argument("--away"); s.add_argument("--none", action="store_true")
+            s.add_argument("--neutral", action="store_true"); s.add_argument("--venue")
         if name == "build":
             s.add_argument("--today")
     a = ap.parse_args()
+    global LG
+    LG = LEAGUES[a.league]
     a.root = os.path.abspath(a.root)
     if a.cmd == "add":
         cmd_add(a)

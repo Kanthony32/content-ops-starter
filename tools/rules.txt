@@ -1,0 +1,15 @@
+THE 24: STANDARD RULES
+
+1. Three updates every weekday: 6 AM, noon, 6 PM ET.
+2. Post about 15 minutes early: 5:45 AM, 11:45 AM, 5:45 PM.
+3. All three post automatically. No approval needed.
+4. Verified facts only. No takes, picks or predictions. Can't confirm it? Cut it.
+5. The newest update goes at the top of The 24 page and the homepage.
+6. One byline at the top, "By Westview Staff". None under headlines.
+7. Morning is the only one that will also go out by email (coming soon).
+
+EDITORIALS (Keil)
+8. Submit as a ClickUp task in HoopThink > Content & Distribution, named "The 24 Editorial: <headline>", with the text in the description.
+9. Cutoffs: 5:00 AM, 11:00 AM, 5:00 PM ET.
+10. Missed the cutoff? It runs in the next update. Time sensitive: tell Claude in chat and it goes up as an added update.
+11. Posted as written, labeled Keil's Take. It is the only opinion allowed in The 24.

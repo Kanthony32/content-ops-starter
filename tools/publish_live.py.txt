@@ -3,13 +3,14 @@
 
 Usage:
   python3 -I tools/publish_live.py.txt --root DEPLOY_DIR --review REVIEW.html --date 2026-11-04 \
-      --slots noon[,5pm] --fonts FONTSOURCE_NODE_MODULES_DIR
+      --slots 6am|noon[,6pm] --fonts FONTSOURCE_NODE_MODULES_DIR
 
 DEPLOY_DIR holds netlify.toml, site/ and tools/live/template.html.
 REVIEW.html is the day's review artifact (any wrapper is fine; only the LIVE:ENTRIES block is used).
 --slots lists every slot that is approved for today (already-posted ones included), e.g. "noon,5pm".
 Writes site/live/<date>/index.html + live-banner.jpg, the homepage LIVE card (outside The 24's
 markers) and site/live/index.html (archive). Refuses to write if anything looks unfinished.
+A morning (u-6am) entry already on the day's page is carried over by later runs.
 """
 import argparse, datetime, html, json, os, re, sys
 
@@ -18,11 +19,11 @@ for a in ["root", "review", "date", "slots", "fonts"]:
     ap.add_argument("--" + a, required=True)
 A = ap.parse_args()
 
-ORDER = {"5pm": 2, "noon": 1}
-TIMES = {"noon": "T12:00:00-05:00", "5pm": "T17:00:00-05:00"}
+ORDER = {"6pm": 2, "5pm": 2, "noon": 1, "6am": 0}
+TIMES = {"6am": "T06:00:00-05:00", "noon": "T12:00:00-05:00", "5pm": "T17:00:00-05:00", "6pm": "T18:00:00-05:00"}
 slots = [s.strip() for s in A.slots.split(",") if s.strip()]
 if not slots or any(s not in ORDER for s in slots):
-    sys.exit("--slots must be noon and/or 5pm")
+    sys.exit("--slots must be 6am, noon and/or 6pm")
 
 root = os.path.abspath(A.root); site = os.path.join(root, "site")
 d = datetime.date.fromisoformat(A.date); slug = A.date
@@ -42,8 +43,16 @@ rv = open(A.review, encoding="utf-8").read()
 m = re.search(r"<!-- LIVE:ENTRIES:START -->(.*?)<!-- LIVE:ENTRIES:END -->", rv, re.S)
 if not m: sys.exit("review copy has no LIVE:ENTRIES markers")
 found = {}
-for sec in re.finditer(r'<section class="update" id="u-([a-z0-9]+)" data-slot="([a-z0-9]+)" data-time="([^"]+)">.*?</section>', m.group(1), re.S):
+SEC = r'<section class="update" id="u-([a-z0-9]+)" data-slot="([a-z0-9]+)" data-time="([^"]+)">.*?</section>'
+for sec in re.finditer(SEC, m.group(1), re.S):
     found[sec.group(2)] = (sec.group(3), sec.group(0))
+# the noon and evening review copies don't include the morning entry: keep the one already on today's page
+prev = os.path.join(site, "live", slug, "index.html")
+if "6am" not in found and os.path.exists(prev):
+    for sec in re.finditer(SEC, open(prev, encoding="utf-8").read(), re.S):
+        if sec.group(2) == "6am":
+            found["6am"] = (sec.group(3), sec.group(0))
+            if "6am" not in slots: slots.append("6am")
 missing = [s for s in slots if s not in found]
 if missing: sys.exit(f"approved slot(s) not in the review copy: {missing}")
 keep = sorted(slots, key=lambda s: -ORDER[s])
@@ -76,7 +85,7 @@ body{{margin:0}}
 h1{{font-family:NR;font-weight:600;font-size:{92 if len(headline) > 44 else 108}px;line-height:1.03;margin:18px 0 0;max-width:1340px}}
 .s{{font-family:PM;font-size:30px;color:#B4B9BF;margin-top:auto}}
 </style></head><body><div class="b" id="b">
-<div class="top"><div class="mark"><span>HoopThink</span><span class="on"><i></i>Live</span></div><div class="d">{d.strftime('%a')} · {d.strftime('%b')} {d.day}, {d.year}<br>Updated {H(updated)}</div></div>
+<div class="top"><div class="mark"><span>The 24</span><span class="on"><i></i>Live</span></div><div class="d">{d.strftime('%a')} · {d.strftime('%b')} {d.day}, {d.year}<br>Updated {H(updated)}</div></div>
 <div class="k">Live · Updated {H(updated)}</div><h1>{H(headline)}</h1><div class="s">The whole basketball world · updated 24/5</div></div></body></html>"""
 tmp = os.path.join(root, "_live_banner.html"); open(tmp, "w", encoding="utf-8").write(bhtml)
 from playwright.sync_api import sync_playwright
@@ -173,9 +182,8 @@ page = f"""<!doctype html>
   <section class="hero" aria-labelledby="live-title">
     <img class="hero-img" src="/img/live/court-hero-1600.jpg" srcset="/img/live/court-hero-800.jpg 800w, /img/live/court-hero-1600.jpg 1600w" sizes="100vw" alt="{hero_alt}" width="1600" height="1280" fetchpriority="high">
     <div class="w hero-in">
-      <p class="meta"><span class="live-pill"><i aria-hidden="true"></i>Live</span><span>{H(label_date)}</span><span class="sep" aria-hidden="true">\u2022</span><span>{H(updated)}</span><span class="pill">Updated 24/5</span></p>
+      <p class="meta"><span class="live-pill"><i aria-hidden="true"></i>Live</span><span>{H(label_date)}</span><span class="sep" aria-hidden="true">\u2022</span><span>{H(updated)}</span><span class="pill">Updated 24/5</span><span>By Westview Staff</span></p>
       <h1 id="live-title"><span class="sr">The 24 Live: </span>The whole basketball <em>world,</em> all day.</h1>
-      <p class="lede">The 24 Live is the all-day companion to The 24. The 24 is the finished read on last night. Live is what is moving right now.</p>
       <p class="actions"><a class="btn" href="{cta1[1]}">{cta1[0]}</a><a class="btn ghost" href="{cta2[1]}">{cta2[0]}</a></p>
       <p class="cov">NBA \u00b7 NCAAM \u00b7 NCAAW \u00b7 WNBA \u00b7 High School \u00b7 International</p>
     </div>

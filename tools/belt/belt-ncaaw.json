@@ -1,0 +1,87 @@
+{
+  "season": "2026-27",
+  "start_holder": "UCLA",
+  "start_note": "2026 national champions. Beat South Carolina 79-51 in the title game.",
+  "start_date": "2026-11-02",
+  "games": [
+    {
+      "date": "2026-11-02",
+      "home": "UCLA",
+      "away": "Lehigh",
+      "home_score": 73,
+      "away_score": 53
+    },
+    {
+      "date": "2026-11-05",
+      "home": "UCLA",
+      "away": "UC Irvine",
+      "home_score": 78,
+      "away_score": 42
+    },
+    {
+      "date": "2026-11-12",
+      "home": "UCLA",
+      "away": "Arizona",
+      "home_score": 76,
+      "away_score": 44
+    },
+    {
+      "date": "2026-11-15",
+      "home": "UCLA",
+      "away": "Princeton",
+      "home_score": 55,
+      "away_score": 34
+    },
+    {
+      "date": "2026-11-19",
+      "home": "UCLA",
+      "away": "Cal Poly",
+      "home_score": 96,
+      "away_score": 34
+    },
+    {
+      "date": "2026-11-22",
+      "home": "Tennessee",
+      "away": "UCLA",
+      "home_score": 80,
+      "away_score": 90
+    },
+    {
+      "date": "2026-11-24",
+      "home": "UCLA",
+      "away": "St. John's",
+      "home_score": 69,
+      "away_score": 56,
+      "neutral": true
+    },
+    {
+      "date": "2026-11-29",
+      "home": "UCLA",
+      "away": "Pennsylvania",
+      "home_score": 67,
+      "away_score": 56
+    },
+    {
+      "date": "2026-12-06",
+      "home": "Oregon",
+      "away": "UCLA",
+      "home_score": 70,
+      "away_score": 81
+    },
+    {
+      "date": "2026-12-11",
+      "home": "UCLA",
+      "away": "Cal State Bakersfield",
+      "home_score": 85,
+      "away_score": 40
+    }
+  ],
+  "next": {
+    "start": "2026-12-16T19:00:00-05:00",
+    "home": "UCLA",
+    "away": "Duke",
+    "neutral": true,
+    "venue": "Phoenix, Arizona"
+  },
+  "updated": "2026-12-14"
+}
