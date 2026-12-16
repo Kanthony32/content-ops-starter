@@ -1,6 +1,6 @@
 {
  "source": "The 24 · HoopThink",
- "updated": "2026-12-14",
+ "updated": "2026-12-16",
  "tags_page": "https://hoopthink.net/the-24/tags/",
  "programs": {
   "alabama": {
@@ -199,6 +199,15 @@
    "NCAAW": [],
    "NCAAM": [
     {
+     "date": "2026-12-16",
+     "title": "Duke Beats Campbell, BYU Beats Weber State",
+     "kicker": "NCAAM · Durham and Provo",
+     "url": "https://hoopthink.net/the-24/2026-12-16/#s-duke-beats-campbell-byu-beats-weber-state",
+     "tags": [
+      "Duke"
+     ]
+    },
+    {
      "date": "2026-11-25",
      "title": "Ole Miss 73, No. 19 BYU 63 (Maui semifinal)",
      "kicker": "NCAAM · Lahaina, Hawaii",
@@ -274,6 +283,15 @@
     }
    ],
    "NCAAM": [
+    {
+     "date": "2026-12-16",
+     "title": "Duke Beats Campbell, BYU Beats Weber State",
+     "kicker": "NCAAM · Durham and Provo",
+     "url": "https://hoopthink.net/the-24/2026-12-16/#s-duke-beats-campbell-byu-beats-weber-state",
+     "tags": [
+      "BYU"
+     ]
+    },
     {
      "date": "2026-12-09",
      "title": "Duke's Youngest Player Leads the Second-Half Separation",
@@ -668,6 +686,18 @@
    ],
    "NCAAM": [
     {
+     "date": "2026-12-16",
+     "title": "Kentucky Appeals Court Dissolves Fifth-Year Eligibility Injunction",
+     "kicker": "NCAAM · Louisville · Missouri · LSU",
+     "url": "https://hoopthink.net/the-24/2026-12-16/#s-kentucky-appeals-court-dissolves-fifth-year-eligibility-inju",
+     "tags": [
+      "Eligibility",
+      "LSU",
+      "Missouri",
+      "NCAA & Governance"
+     ]
+    },
+    {
      "date": "2026-11-30",
      "title": "Louisville Beats Creighton 96-69 to Win the Players Era 16",
      "kicker": "NCAAM · Players Era 16 · Las Vegas",
@@ -735,6 +765,18 @@
     }
    ],
    "NCAAM": [
+    {
+     "date": "2026-12-16",
+     "title": "Kentucky Appeals Court Dissolves Fifth-Year Eligibility Injunction",
+     "kicker": "NCAAM · Louisville · Missouri · LSU",
+     "url": "https://hoopthink.net/the-24/2026-12-16/#s-kentucky-appeals-court-dissolves-fifth-year-eligibility-inju",
+     "tags": [
+      "Eligibility",
+      "Louisville",
+      "Missouri",
+      "NCAA & Governance"
+     ]
+    },
     {
      "date": "2026-12-14",
      "title": "No. 14 LSU Beats No. 1 Houston 76-63",
@@ -974,6 +1016,18 @@
    "name": "Missouri",
    "NCAAW": [],
    "NCAAM": [
+    {
+     "date": "2026-12-16",
+     "title": "Kentucky Appeals Court Dissolves Fifth-Year Eligibility Injunction",
+     "kicker": "NCAAM · Louisville · Missouri · LSU",
+     "url": "https://hoopthink.net/the-24/2026-12-16/#s-kentucky-appeals-court-dissolves-fifth-year-eligibility-inju",
+     "tags": [
+      "Eligibility",
+      "LSU",
+      "Louisville",
+      "NCAA & Governance"
+     ]
+    },
     {
      "date": "2026-11-03",
      "title": "$524 Costs CJ Gunn His Season",
