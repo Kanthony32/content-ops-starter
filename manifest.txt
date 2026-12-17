@@ -1,5 +1,6 @@
 netlify.toml
 site/404.html
+site/amended-pcsa-house-vote/index.html
 site/article.css
 site/ball-screen-footwork/index.html
 site/ball-screen-reads/index.html
@@ -181,6 +182,7 @@ site/img/og.jpg
 site/img/page-3.jpg
 site/img/page-6.jpg
 site/img/page-7.jpg
+site/img/pcsa/hero.jpg
 site/img/playbook/horns-slip-banner.jpg
 site/img/players-era/players-era-banner.jpg
 site/img/recruiting/fit-system.jpg

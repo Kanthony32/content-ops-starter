@@ -73,6 +73,7 @@
       "dek": "The money, structure and strategy shaping college and grassroots sports: revenue sharing, NIL, and how programs are built to pay for it.",
       "powered_by": "Westview Market Intelligence",
       "articles": [
+        "/amended-pcsa-house-vote/",
         "/teamworks-synergy-athlete-record/",
         "/teamworks-synergy-athlete-record/",
         "/price-is-not-production/",
@@ -326,6 +327,13 @@
       "dek": "A $3 million forward is outscoring both $6 million players by 11 or more points a game. Five NIL valuations, tested against the box score.",
       "img": "/img/nil-market/price-vs-production-banner.jpg",
       "alt": "HoopThink graphic: Price is not production. Murauskas $3M, 26.4 PPG; Momcilovic $6M, 14.8 PPG; Bidunga $6M, 12.9 PPG.",
+      "label": "Sports Business"
+    },
+    "/amended-pcsa-house-vote/": {
+      "title": "The Amended PCSA Is Moving. The International Cap Is the Part That Doesn’t Belong.",
+      "dek": "The House rewrite adds a 20% international limit, lifts the Power 4 conference cap to 22, and caps coach buyouts. Only one of those has anything to do with athletes.",
+      "img": "/img/pcsa/hero.jpg",
+      "alt": "UConn basketball, photo courtesy of UConn.",
       "label": "Sports Business"
     }
   }
