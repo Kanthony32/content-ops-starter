@@ -1,6 +1,6 @@
 {
  "source": "The 24 · HoopThink",
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "tags_page": "https://hoopthink.net/the-24/tags/",
  "programs": {
   "alabama": {
@@ -18,6 +18,15 @@
     }
    ],
    "NCAAM": [
+    {
+     "date": "2026-12-17",
+     "title": "Alabama 102, South Florida 91. The Belt Stays.",
+     "kicker": "NCAAM · Tampa",
+     "url": "https://hoopthink.net/the-24/2026-12-17/#s-alabama-102-south-florida-91-the-belt-stays",
+     "tags": [
+      "The Belt"
+     ]
+    },
     {
      "date": "2026-12-03",
      "title": "Miami Hangs 101 on Alabama",
@@ -252,6 +261,17 @@
   "duke": {
    "name": "Duke",
    "NCAAW": [
+    {
+     "date": "2026-12-17",
+     "title": "No. 16 Duke 65, No. 10 UCLA 56, Ending 41-Game Streak",
+     "kicker": "NCAAW · Phoenix",
+     "url": "https://hoopthink.net/the-24/2026-12-17/#s-no-16-duke-65-no-10-ucla-56-ending-41-game-streak",
+     "tags": [
+      "The Belt",
+      "UCLA",
+      "Women's Basketball"
+     ]
+    },
     {
      "date": "2026-12-04",
      "title": "Tessa Johnson Scores 25; No. 1 South Carolina Is 10-0",
@@ -1467,6 +1487,15 @@
    ],
    "NCAAM": [
     {
+     "date": "2026-12-17",
+     "title": "No. 2 Texas Goes to 12-0",
+     "kicker": "NCAAM · Austin · Knoxville · Louisville",
+     "url": "https://hoopthink.net/the-24/2026-12-17/#s-no-2-texas-goes-to-12-0",
+     "tags": [
+      "Texas"
+     ]
+    },
+    {
      "date": "2026-12-02",
      "title": "A Judge's Injunction Puts Jalen Washington on the Floor at Tennessee",
      "kicker": "NCAAM · Knoxville",
@@ -1511,6 +1540,16 @@
    "name": "Texas",
    "NCAAW": [
     {
+     "date": "2026-12-17",
+     "title": "Watkins Goes for 25 and 7 Steals",
+     "kicker": "NCAAW · Phoenix · Austin · Storrs",
+     "url": "https://hoopthink.net/the-24/2026-12-17/#s-watkins-goes-for-25-and-7-steals",
+     "tags": [
+      "UConn",
+      "USC"
+     ]
+    },
+    {
      "date": "2026-12-11",
      "title": "No. 3 Texas 104, Arkansas State 42",
      "kicker": "NCAAW · Austin",
@@ -1536,6 +1575,15 @@
     }
    ],
    "NCAAM": [
+    {
+     "date": "2026-12-17",
+     "title": "No. 2 Texas Goes to 12-0",
+     "kicker": "NCAAM · Austin · Knoxville · Louisville",
+     "url": "https://hoopthink.net/the-24/2026-12-17/#s-no-2-texas-goes-to-12-0",
+     "tags": [
+      "Tennessee"
+     ]
+    },
     {
      "date": "2026-12-11",
      "title": "Iowa State 73, Iowa 61",
@@ -1573,6 +1621,17 @@
   "ucla": {
    "name": "UCLA",
    "NCAAW": [
+    {
+     "date": "2026-12-17",
+     "title": "No. 16 Duke 65, No. 10 UCLA 56, Ending 41-Game Streak",
+     "kicker": "NCAAW · Phoenix",
+     "url": "https://hoopthink.net/the-24/2026-12-17/#s-no-16-duke-65-no-10-ucla-56-ending-41-game-streak",
+     "tags": [
+      "Duke",
+      "The Belt",
+      "Women's Basketball"
+     ]
+    },
     {
      "date": "2026-11-30",
      "title": "Louisville Reaches 11-0; UCLA Holds Off Penn",
@@ -1648,6 +1707,16 @@
   "uconn": {
    "name": "UConn",
    "NCAAW": [
+    {
+     "date": "2026-12-17",
+     "title": "Watkins Goes for 25 and 7 Steals",
+     "kicker": "NCAAW · Phoenix · Austin · Storrs",
+     "url": "https://hoopthink.net/the-24/2026-12-17/#s-watkins-goes-for-25-and-7-steals",
+     "tags": [
+      "Texas",
+      "USC"
+     ]
+    },
     {
      "date": "2026-12-14",
      "title": "Strong Scores 29 as UConn Beats Tennessee",
@@ -1860,6 +1929,16 @@
   "usc": {
    "name": "USC",
    "NCAAW": [
+    {
+     "date": "2026-12-17",
+     "title": "Watkins Goes for 25 and 7 Steals",
+     "kicker": "NCAAW · Phoenix · Austin · Storrs",
+     "url": "https://hoopthink.net/the-24/2026-12-17/#s-watkins-goes-for-25-and-7-steals",
+     "tags": [
+      "Texas",
+      "UConn"
+     ]
+    },
     {
      "date": "2026-11-30",
      "title": "No. 4 USC Hands Iowa State Its First Loss",

@@ -186,6 +186,7 @@ site/img/players-era/players-era-banner.jpg
 site/img/recruiting/fit-system.jpg
 site/img/recruiting/florida-rosters-banner.jpg
 site/img/sneaker-war/banner.jpg
+site/img/teamworks/record-banner.jpg
 site/img/tennessee/term-sheet-banner.jpg
 site/img/three-systems/coach-view.jpg
 site/img/three-systems/dunk.jpg
@@ -235,6 +236,12 @@ site/live/2026-12-10/index.html
 site/live/2026-12-10/live-banner.jpg
 site/live/2026-12-14/index.html
 site/live/2026-12-14/live-banner.jpg
+site/live/2026-12-15/index.html
+site/live/2026-12-15/live-banner.jpg
+site/live/2026-12-16/index.html
+site/live/2026-12-16/live-banner.jpg
+site/live/2026-12-17/index.html
+site/live/2026-12-17/live-banner.jpg
 site/live/index.html
 site/market-intelligence/index.html
 site/market-intelligence/issue-5/index.html
@@ -251,6 +258,7 @@ site/sneaker-war-2027/index.html
 site/sports-business/index.html
 site/student-athlete-fit-system/index.html
 site/style.css
+site/teamworks-synergy-athlete-record/index.html
 site/tennessee-cba-term-sheet/index.html
 site/the-24/2026-10-27/cards/the-24-001-banner.jpg
 site/the-24/2026-10-27/cards/the-24-001-number.png
@@ -394,6 +402,14 @@ site/the-24/2026-12-14/cards/the-24-034-banner.jpg
 site/the-24/2026-12-14/cards/the-24-034-number.png
 site/the-24/2026-12-14/cards/the-24-034-scores.png
 site/the-24/2026-12-14/index.html
+site/the-24/2026-12-16/cards/the-24-035-banner.jpg
+site/the-24/2026-12-16/cards/the-24-035-number.png
+site/the-24/2026-12-16/cards/the-24-035-scores.png
+site/the-24/2026-12-16/index.html
+site/the-24/2026-12-17/cards/the-24-036-banner.jpg
+site/the-24/2026-12-17/cards/the-24-036-number.png
+site/the-24/2026-12-17/cards/the-24-036-scores.png
+site/the-24/2026-12-17/index.html
 site/the-24/index.html
 site/the-24/tags/index.html
 site/the-24/tags/programs.json
