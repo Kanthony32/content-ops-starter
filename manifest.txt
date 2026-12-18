@@ -412,6 +412,11 @@ site/the-24/2026-12-17/cards/the-24-036-banner.jpg
 site/the-24/2026-12-17/cards/the-24-036-number.png
 site/the-24/2026-12-17/cards/the-24-036-scores.png
 site/the-24/2026-12-17/index.html
+site/the-24/2026-12-18/cards/the-24-037-banner.jpg
+site/the-24/2026-12-18/cards/the-24-037-number-photo.jpg
+site/the-24/2026-12-18/cards/the-24-037-number.png
+site/the-24/2026-12-18/cards/the-24-037-scores.png
+site/the-24/2026-12-18/index.html
 site/the-24/index.html
 site/the-24/tags/index.html
 site/the-24/tags/programs.json
