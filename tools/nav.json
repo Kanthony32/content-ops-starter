@@ -16,6 +16,10 @@
         {
           "title": "The HoopThink Index",
           "href": "/hoopthink-index/"
+        },
+        {
+          "title": "The Drill Index",
+          "href": "/drills/"
         }
       ],
       "index_exists": true
@@ -46,6 +50,12 @@
       "index_exists": true,
       "articles": [
         "/xs-and-os/horns-slip/"
+      ],
+      "extra": [
+        {
+          "title": "The Drill Index",
+          "href": "/drills/"
+        }
       ]
     },
     {

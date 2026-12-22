@@ -1,6 +1,6 @@
 {
  "source": "The 24 · HoopThink",
- "updated": "2026-12-18",
+ "updated": "2026-12-21",
  "tags_page": "https://hoopthink.net/the-24/tags/",
  "programs": {
   "alabama": {
@@ -431,6 +431,15 @@
    "NCAAW": [],
    "NCAAM": [
     {
+     "date": "2026-12-21",
+     "title": "Houston, Oklahoma State, Colorado State Roll",
+     "kicker": "NCAAM · Also Sunday",
+     "url": "https://hoopthink.net/the-24/2026-12-21/#s-houston-oklahoma-state-colorado-state-roll",
+     "tags": [
+      "Oklahoma State"
+     ]
+    },
+    {
      "date": "2026-12-14",
      "title": "No. 14 LSU Beats No. 1 Houston 76-63",
      "kicker": "NCAAM · Houston",
@@ -570,6 +579,17 @@
   "kentucky": {
    "name": "Kentucky",
    "NCAAW": [
+    {
+     "date": "2026-12-21",
+     "title": "Texas, USC, Ohio State, Kentucky Win",
+     "kicker": "NCAAW · Also Sunday",
+     "url": "https://hoopthink.net/the-24/2026-12-21/#s-texas-usc-ohio-state-kentucky-win",
+     "tags": [
+      "Ohio State",
+      "Texas",
+      "USC"
+     ]
+    },
     {
      "date": "2026-12-10",
      "title": "Collins Drives It, and Kentucky Is 11-0",
@@ -754,6 +774,15 @@
   "lsu": {
    "name": "LSU",
    "NCAAW": [
+    {
+     "date": "2026-12-21",
+     "title": "LSU Beats UConn 83-73, Moves to 14-0",
+     "kicker": "NCAAW · Nashville",
+     "url": "https://hoopthink.net/the-24/2026-12-21/#s-lsu-beats-uconn-83-73-moves-to-14-0",
+     "tags": [
+      "UConn"
+     ]
+    },
     {
      "date": "2026-12-03",
      "title": "Mikaylah Williams Goes 30 and 10, LSU Is 10-0",
@@ -1149,6 +1178,17 @@
    "name": "Ohio State",
    "NCAAW": [
     {
+     "date": "2026-12-21",
+     "title": "Texas, USC, Ohio State, Kentucky Win",
+     "kicker": "NCAAW · Also Sunday",
+     "url": "https://hoopthink.net/the-24/2026-12-21/#s-texas-usc-ohio-state-kentucky-win",
+     "tags": [
+      "Kentucky",
+      "Texas",
+      "USC"
+     ]
+    },
+    {
      "date": "2026-11-19",
      "title": "Minnesota Handles Kansas. Ohio State Edges Ole Miss.",
      "kicker": "NCAAW · Results",
@@ -1193,6 +1233,15 @@
    "name": "Oklahoma State",
    "NCAAW": [],
    "NCAAM": [
+    {
+     "date": "2026-12-21",
+     "title": "Houston, Oklahoma State, Colorado State Roll",
+     "kicker": "NCAAM · Also Sunday",
+     "url": "https://hoopthink.net/the-24/2026-12-21/#s-houston-oklahoma-state-colorado-state-roll",
+     "tags": [
+      "Houston"
+     ]
+    },
     {
      "date": "2026-11-13",
      "title": "Texas A&M 88, Oklahoma State 69",
@@ -1362,6 +1411,16 @@
   "south-carolina": {
    "name": "South Carolina",
    "NCAAW": [
+    {
+     "date": "2026-12-21",
+     "title": "South Carolina Drops 114 on Notre Dame",
+     "kicker": "NCAAW · Las Vegas",
+     "url": "https://hoopthink.net/the-24/2026-12-21/#s-south-carolina-drops-114-on-notre-dame",
+     "tags": [
+      "The Pipeline",
+      "Women's Basketball"
+     ]
+    },
     {
      "date": "2026-12-04",
      "title": "Tessa Johnson Scores 25; No. 1 South Carolina Is 10-0",
@@ -1540,6 +1599,17 @@
    "name": "Texas",
    "NCAAW": [
     {
+     "date": "2026-12-21",
+     "title": "Texas, USC, Ohio State, Kentucky Win",
+     "kicker": "NCAAW · Also Sunday",
+     "url": "https://hoopthink.net/the-24/2026-12-21/#s-texas-usc-ohio-state-kentucky-win",
+     "tags": [
+      "Kentucky",
+      "Ohio State",
+      "USC"
+     ]
+    },
+    {
      "date": "2026-12-17",
      "title": "Watkins Goes for 25 and 7 Steals",
      "kicker": "NCAAW · Phoenix · Austin · Storrs",
@@ -1707,6 +1777,15 @@
   "uconn": {
    "name": "UConn",
    "NCAAW": [
+    {
+     "date": "2026-12-21",
+     "title": "LSU Beats UConn 83-73, Moves to 14-0",
+     "kicker": "NCAAW · Nashville",
+     "url": "https://hoopthink.net/the-24/2026-12-21/#s-lsu-beats-uconn-83-73-moves-to-14-0",
+     "tags": [
+      "LSU"
+     ]
+    },
     {
      "date": "2026-12-17",
      "title": "Watkins Goes for 25 and 7 Steals",
@@ -1878,6 +1957,15 @@
    ],
    "NCAAM": [
     {
+     "date": "2026-12-21",
+     "title": "Virginia Leads From the Start, Beats UConn 70-59",
+     "kicker": "NCAAM · Madison Square Garden",
+     "url": "https://hoopthink.net/the-24/2026-12-21/#s-virginia-leads-from-the-start-beats-uconn-70-59",
+     "tags": [
+      "Virginia"
+     ]
+    },
+    {
      "date": "2026-11-26",
      "title": "No. 16 Duke 77, No. 10 UConn 63",
      "kicker": "NCAAM · Las Vegas",
@@ -1929,6 +2017,17 @@
   "usc": {
    "name": "USC",
    "NCAAW": [
+    {
+     "date": "2026-12-21",
+     "title": "Texas, USC, Ohio State, Kentucky Win",
+     "kicker": "NCAAW · Also Sunday",
+     "url": "https://hoopthink.net/the-24/2026-12-21/#s-texas-usc-ohio-state-kentucky-win",
+     "tags": [
+      "Kentucky",
+      "Ohio State",
+      "Texas"
+     ]
+    },
     {
      "date": "2026-12-17",
      "title": "Watkins Goes for 25 and 7 Steals",
@@ -2009,6 +2108,15 @@
    "name": "Virginia",
    "NCAAW": [],
    "NCAAM": [
+    {
+     "date": "2026-12-21",
+     "title": "Virginia Leads From the Start, Beats UConn 70-59",
+     "kicker": "NCAAM · Madison Square Garden",
+     "url": "https://hoopthink.net/the-24/2026-12-21/#s-virginia-leads-from-the-start-beats-uconn-70-59",
+     "tags": [
+      "UConn"
+     ]
+    },
     {
      "date": "2026-11-16",
      "title": "Kentucky Survives. Virginia Comes Back. Miami Breaks a Record.",
