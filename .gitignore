@@ -1,2 +1,3 @@
 # Local Netlify CLI state
 .netlify/
+.site_sync.json
