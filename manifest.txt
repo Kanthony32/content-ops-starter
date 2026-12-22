@@ -6,6 +6,7 @@ site/ball-screen-footwork/index.html
 site/ball-screen-reads/index.html
 site/briefing/hoop-think-preview-issue.pdf
 site/briefing/thanks/index.html
+site/dictionary/advantage/index.html
 site/dictionary/index.html
 site/dictionary/pace/index.html
 site/dictionary/spacing/index.html
@@ -153,6 +154,7 @@ site/img/belt/ncaam-belt.jpg
 site/img/belt/ncaaw-belt.jpg
 site/img/belt/the-belt-og.jpg
 site/img/cover.jpg
+site/img/dictionary/advantage-banner.jpg
 site/img/dictionary/pace-banner.jpg
 site/img/dictionary/spacing-banner.jpg
 site/img/drills/drill-index-banner.jpg
@@ -252,6 +254,8 @@ site/live/2026-12-17/index.html
 site/live/2026-12-17/live-banner.jpg
 site/live/2026-12-21/index.html
 site/live/2026-12-21/live-banner.jpg
+site/live/2026-12-22/index.html
+site/live/2026-12-22/live-banner.jpg
 site/live/index.html
 site/market-intelligence/index.html
 site/market-intelligence/issue-5/index.html
@@ -430,6 +434,9 @@ site/the-24/2026-12-21/cards/the-24-038-number-photo.jpg
 site/the-24/2026-12-21/cards/the-24-038-number.png
 site/the-24/2026-12-21/cards/the-24-038-scores.png
 site/the-24/2026-12-21/index.html
+site/the-24/2026-12-22/cards/the-24-039-banner.jpg
+site/the-24/2026-12-22/cards/the-24-039-number.png
+site/the-24/2026-12-22/index.html
 site/the-24/index.html
 site/the-24/tags/index.html
 site/the-24/tags/programs.json

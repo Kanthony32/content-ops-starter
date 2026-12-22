@@ -65,6 +65,7 @@
       "short": "One term at a time, taught like a college course.",
       "index_exists": true,
       "articles": [
+        "/dictionary/advantage/",
         "/dictionary/pace/",
         "/dictionary/spacing/"
       ],
@@ -305,14 +306,14 @@
       "label": "Film Room"
     },
     "/dictionary/pace/": {
-      "title": "Day 02: Pace",
+      "title": "102: Pace",
       "dek": "Pace is a decision, not a sprint.",
       "img": "/img/dictionary/pace-banner.jpg",
       "alt": "HoopThink Course 102 graphic: Pace. A decision, not a sprint.",
       "label": "Course 102"
     },
     "/dictionary/spacing/": {
-      "title": "Day 01: Spacing",
+      "title": "101: Spacing",
       "dek": "Distance between players changes every read.",
       "img": "/img/dictionary/spacing-banner.jpg",
       "alt": "HoopThink Course 101 graphic: Spacing. Distance changes the read.",
@@ -345,6 +346,13 @@
       "img": "/img/pcsa/hero.jpg",
       "alt": "UConn basketball, photo courtesy of UConn.",
       "label": "Sports Business"
+    },
+    "/dictionary/advantage/": {
+      "title": "103: Advantage",
+      "dek": "Make the defense choose, then punish the choice.",
+      "img": "/img/dictionary/advantage-banner.jpg",
+      "alt": "HoopThink Course 103 graphic: Advantage. Make the defense choose.",
+      "label": "Course 103"
     }
   }
 }
