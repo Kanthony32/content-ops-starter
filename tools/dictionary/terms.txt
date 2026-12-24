@@ -1,0 +1,103 @@
+# Term | part of speech | category (tactics, court, slang, analytics) | definition | example | optional /link/
+Backdoor Pass | noun | tactics | A pass that leads a cutter behind an overplaying defender for a shot at the rim. | The defender jumped the lane, so she threw the backdoor pass for a layup.
+Baseline Drive | noun | tactics | A drive toward the end line instead of the middle. It usually pulls the help defender from the opposite side of the floor. | His baseline drive pulled the help and opened the far corner.
+Box Out | verb | tactics | To put your body between an opponent and the basket when a shot goes up, then go get the ball. | Box out first, then chase the rebound.
+Connector | noun | tactics | A player who keeps an advantage alive with a quick pass, cut or screen instead of creating it alone. | She only took five shots, but she was the connector on every good possession.
+Double Team | noun | tactics | Two defenders guarding the ball at once, which leaves four offensive players against three. | The double team came late, and she had already found the cutter.
+Drive and Kick | noun | tactics | A drive that draws help, followed by a pass out to an open shooter. | One drive and kick turned a stagnant possession into a corner three.
+Drop Step | noun | tactics | A post move that swings one foot behind the defender to seal him and open a path to the rim. | He felt the defender on his high shoulder and used a drop step to the baseline.
+Dunker Spot | noun | tactics | The area along the baseline just outside the lane, where a player waits for a drop-off pass or a rebound. | Her defender helped, so the ball went to the dunker spot.
+Euro Step | noun | tactics | A finishing move with one long step in one direction and a second step in the other to get around a defender. | He used a Euro step to get around the shot blocker.
+Fronting the Post | verb phrase | tactics | Guarding a post player from the passing side to deny the entry. It needs help behind it against the lob. | They kept fronting the post and dared us to throw over the top.
+Give-and-Go | noun | tactics | A pass followed by an immediate cut to get the ball back. | The give-and-go worked because the defender turned his head.
+High-Low | noun | tactics | A two-player action with one post player near the free throw line passing to another sealing at the rim. | Once she sealed, the high-low was open.
+Jab Step | noun | tactics | A short, hard step at the defender, with the other foot planted, to test the reaction. | His jab step moved the defender back and gave him room to shoot.
+Lock and Trail | verb phrase | tactics | Chasing a shooter off a screen from behind, tight to the body, to take away the catch-and-shoot. | Lock and trail her, and let the big take away the curl.
+Outlet Pass | noun | tactics | The first pass after a defensive rebound, thrown to start the break. | A quick outlet pass beat three defenders up the floor.
+Peel Switch | noun | tactics | A switch in which the beaten on-ball defender leaves the driver to the helper and takes the helper's man. | They saved the possession with a peel switch to the corner.
+Point-of-Attack Defense | noun | tactics | Guarding the ball where the offense starts its action. The job is to disrupt the first drive or screen. | Good point-of-attack defense means nobody behind you has to rotate.
+Press Break | noun | tactics | An organized plan for getting the ball up the floor against full-court pressure. | Our press break puts a passer in the middle of the floor.
+Rim Protection | noun | tactics | The ability to block, change or discourage shots at the basket. | Her rim protection shows up in the shots opponents stop taking.
+Rim Runner | noun | tactics | A player, usually a big, who sprints straight to the basket in transition. | The rim runner pulled two defenders and left the wing open.
+Rip-Through | noun | tactics | Swinging the ball low and across the body to clear a defender's hands and start a drive. | He used the rip-through to get his shoulder past the defender.
+Scram Switch | noun | tactics | An off-ball switch that gets a smaller defender out of a bad matchup before the ball can reach it. | They called the scram switch before we could enter the post.
+Seal | verb | tactics | To use your body to hold a defender on one side so a pass can reach you on the other. | Seal early, show your hands and make the passer see you.
+Shell Drill | noun | tactics | A defensive drill, often 4-on-4, that teaches positioning, help and recovery as the ball moves. | We run the shell drill every day because the habits fade fast. | /shell-drill-daily-vitamin/
+Skip Pass | noun | tactics | A pass thrown across the court over the defense, past the nearest teammate. | The skip pass got there before the help could recover.
+Strong Side | noun | tactics | The half of the floor where the ball is. Also called ball side. | There were three defenders on the strong side.
+Top Lock | verb | tactics | To stand between a shooter and the screen so the shooter can't use it. | They top lock our best shooter, so we cut her to the rim.
+Triple Threat | noun | tactics | A balanced stance with the ball that lets a player shoot, pass or drive. | Catch it in triple threat and make the defender guess.
+Weak Side | noun | tactics | The half of the floor away from the ball. Also called help side. | Watch the weak side and you'll see the help before it comes.
+Air Ball | noun | court | A shot that misses the rim and the backboard completely. | The air ball was short because his legs were gone.
+And-One | noun | court | A made basket on which the shooter is fouled, earning one free throw. | She finished through contact for the and-one.
+Assist | noun | court | A pass that leads directly to a made basket. | The best pass of the game wasn't an assist because the shot rimmed out.
+Backcourt Violation | noun | court | A turnover for returning the ball to the backcourt after establishing it in the frontcourt. | The trap near half court forced a backcourt violation.
+Bank Shot | noun | court | A shot that goes in off the backboard. | From that angle, the bank shot is the better play.
+Bonus | noun | court | Your team is in the bonus once the other team passes its foul limit for the period. From then on, the other team's non-shooting defensive fouls also send you to the free throw line. | We're in the bonus, so attack the rim.
+Buzzer Beater | noun | court | A shot released before time expires that goes in as or after the horn sounds. | The buzzer beater counted because it left her hand in time.
+Carry | noun | court | A dribbling violation called when the hand gets under the ball and the ball comes to rest. Also called palming. | The hesitation was good until the official called a carry.
+Catch-and-Shoot | noun | court | A shot taken right off the pass, without a dribble. | His feet are set early, so he's always ready for the catch-and-shoot.
+Charge | noun | court | An offensive foul for running into a defender who has established legal guarding position. | She beat him to the spot and took the charge.
+Combo Guard | noun | court | A guard who can run the offense or play off the ball as a scorer. | As a combo guard, she can start next to any point guard.
+Court Vision | noun | court | The ability to see teammates, defenders and passing lanes, and to know where the next opening will be. | Her court vision turned a contested drive into an easy corner three.
+Double-Double | noun | court | Reaching 10 or more in two of the five main box score categories in one game. | He finished with a double-double in points and rebounds.
+Floater | noun | court | A soft, high-arcing shot in the lane, released early to clear a shot blocker. | The big stayed back, so she lived on the floater.
+Garbage Time | noun | court | The final minutes of a game that has already been decided. | Half of his points came in garbage time.
+Glue Player | noun | court | A teammate whose defense, passing and effort hold a lineup together without big scoring numbers. | Every contender has a glue player that the box score misses.
+Goaltending | noun | court | Illegally touching a shot on its way down while it is above the rim and still has a chance to go in. Touching it after it hits the backboard can also be a violation. When the defense does it, the basket counts. | He timed it late, and the officials called goaltending.
+Moving Screen | noun | court | An illegal screen in which the screener is still moving, or sets up too late, and makes contact that blocks the defender's path. | The three was wiped out by a moving screen.
+Paint | noun | court | The rectangular lane from the baseline to the free throw line. Also called the key. | We need more touches in the paint.
+Possession Arrow | noun | court | The indicator used in high school and college ball to show which team gets the ball on the next held ball. | The possession arrow favored us with 12 seconds left.
+Pull-Up | noun | court | A jump shot taken off the dribble by stopping suddenly. | Defenders went under the screen, so he took the pull-up.
+Putback | noun | court | A basket scored right after an offensive rebound. | Nobody boxed out, and she got an easy putback.
+Shot Clock | noun | court | The timer that limits how long a team has to attempt a shot that hits the rim. | Good defense forced a heave with the shot clock at two.
+Sixth Man | noun | court | The first or most important player off the bench. | Our sixth man changes the speed of the game.
+Stretch Four | noun | court | A power forward who shoots well enough from three to pull a defender away from the basket. | A stretch four gives our guards more room to drive.
+Three-and-D | adjective | court | Describes a player whose main value is three-point shooting and defense. | Every roster needs a three-and-D wing.
+Three-Second Violation | noun | court | A turnover for an offensive player who stays in the lane more than three seconds while his team has the ball in the frontcourt. | He posted too long and got a three-second violation.
+Triple-Double | noun | court | Reaching 10 or more in three of the five main box score categories in one game. | She was two rebounds short of a triple-double.
+Turnover | noun | court | Losing the ball to the other team without taking a shot. | A live-ball turnover is worse because it starts their break.
+Tweener | noun | court | A player whose size and skills fall between two positions. | Scouts called him a tweener until he learned to guard wings.
+Ankle Breaker | noun | slang | A dribble move that makes the defender stumble or fall. | The crowd stood up for the ankle breaker, and he still had to make the shot.
+Ball Hog | noun | slang | A player who shoots or dribbles too much and rarely passes. | Nobody wants to run with a ball hog.
+Brick | noun | slang | A badly missed shot that hits the rim or backboard hard. | He threw up a brick from the wing.
+Bucket | noun | slang | A made basket. Also a player who scores whenever he wants. | We need a bucket right here.
+Bully Ball | noun | slang | Using size and strength to overpower a smaller defender. | They switched a guard onto her, and it was bully ball from there.
+Check Ball | noun | slang | The exchange with the defender at the top that starts a pickup possession. | Check ball, game point.
+Cherry Picking | noun | slang | Staying near the other basket instead of playing defense, waiting for an easy score. | He has 14 points, and all of them came from cherry picking.
+Clamps | noun | slang | Tight, smothering on-ball defense. | She put the clamps on their leading scorer.
+Cookies | noun | slang | A clean steal, usually off the dribble. | He got lazy with the crossover, and she took his cookies.
+Dime | noun | slang | An assist, usually a sharp one. | He dropped a dime through two defenders.
+Downtown | noun | slang | Three-point range, especially well behind the line. | She hit it from downtown.
+Got Next | phrase | slang | A claim to play in the next pickup game. | We got next, and we need one more.
+Green Light | noun | slang | Freedom from the coach to shoot whenever the player sees fit. | He earned the green light in practice.
+Handles | noun | slang | Ball-handling skill. | Her handles let her get to any spot on the floor.
+Heat Check | noun | slang | A tough or early shot taken by a hot player to find out if he's still hot. | He'd made four straight, so everyone knew the heat check was coming.
+Hooper | noun | slang | Someone who can really play and loves the game. | She's not on any list, but she's a hooper.
+Hops | noun | slang | Jumping ability. | He's 6-foot-1 with the hops to finish over anyone.
+In Your Bag | phrase | slang | Playing with your full set of moves working. | She was in her bag in the fourth quarter.
+Make It, Take It | phrase | slang | A pickup rule that lets the team that scores keep the ball. | We play make it, take it, so get a stop.
+Microwave | noun | slang | A scorer who heats up quickly, often off the bench. | He's our microwave when the starters go cold.
+Open Run | noun | slang | A pickup session that anyone can join. | There's an open run at the rec on Sundays.
+Paint Beast | noun | slang | A player who dominates around the basket on both ends. | Keep her off the glass, because she's a paint beast.
+Posterize | verb | slang | To dunk on a defender so memorably that it belongs on a poster. | He rotated late and got posterized.
+Rock | noun | slang | The basketball. | Take care of the rock.
+Splash | noun | slang | A clean made jump shot, usually a three. | Corner three. Splash.
+Swish | noun | slang | A shot that goes through without touching the rim. | You could hear the swish from the bench.
+Walking Bucket | noun | slang | A player who can score at any time against anyone. | Send help early, because he's a walking bucket.
+Assist-to-Turnover Ratio | noun | analytics | Assists divided by turnovers. It's a quick read on how well a player creates without giving the ball away. | Her assist-to-turnover ratio says she can be trusted late.
+Defensive Rating | noun | analytics | Points allowed per 100 possessions. Lower is better. | A defensive rating of 95 beats one of 105, because it means fewer points allowed.
+Effective Field Goal Percentage | noun | analytics | Field goal percentage adjusted because a three is worth more than a two. The formula is (FGM + 0.5 x 3PM) / FGA. | A player who goes 4-of-10 with four threes has an effective field goal percentage of 60.
+Four Factors | noun | analytics | Dean Oliver's four keys to winning: shooting, turnovers, offensive rebounding and getting to the line. | We lost three of the four factors and still had a chance.
+Free Throw Rate | noun | analytics | How often a team or player gets to the line compared with shots taken, commonly free throw attempts divided by field goal attempts. | His free throw rate went up when he stopped settling.
+Net Rating | noun | analytics | Offensive rating minus defensive rating, or point margin per 100 possessions. | That lineup's net rating is the best on the team.
+Offensive Rating | noun | analytics | Points scored per 100 possessions. | A fast team can score a lot and still have an average offensive rating.
+On/Off | noun | analytics | The difference in a team's results when a player is on the floor and when he's off it. | Her on/off numbers show more than her scoring average.
+Plus-Minus | noun | analytics | The point margin while a player is on the floor. One game of it can mislead, because it depends on the other nine players. | He scored four points and led the team in plus-minus.
+Points Per Possession | noun | analytics | Points scored divided by possessions used. It compares offenses or actions fairly at any speed. | Look at points per possession before you scrap the play.
+Rebound Percentage | noun | analytics | The share of available rebounds a player or team grabs while on the floor. | Her rebound percentage holds up against bigger teams.
+Shot Profile | noun | analytics | The mix of where a player's or team's shots come from: rim, midrange, three and free throws. | His shot profile improved before his percentages did.
+True Shooting Percentage | noun | analytics | Scoring efficiency that counts twos, threes and free throws. The formula is PTS / (2 x (FGA + 0.44 x FTA)). | Her true shooting percentage is high because she gets to the line.
+Turnover Percentage | noun | analytics | The share of possessions that end in a turnover. | Their turnover percentage climbs against pressure.
+Usage Rate | noun | analytics | An estimate of the share of team possessions a player finishes with a shot, free throws or a turnover while on the floor. | His usage rate jumped when the other guard got hurt.
+WOWY | noun | analytics | Short for "with or without you." It compares a team's results when certain players share the floor and when they don't. | The WOWY numbers say those two guards need each other. | /wowy-playing-on-a-winning-team-vs-making-one-win/

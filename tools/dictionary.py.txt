@@ -1,0 +1,132 @@
+"""Rebuild site/dictionary/index.html from tools/dictionary/ (terms.txt, page.css, page.js).
+   python3 -I tools/dictionary.py.txt --site site
+Course rows between the DICT:LIST markers are kept exactly as they are. Run before chrome.py.txt."""
+import html,itertools,math,pathlib,re,sys
+site=pathlib.Path(sys.argv[sys.argv.index('--site')+1]);D=site.parent/'tools/dictionary';P=site/'dictionary/index.html'
+CATS=[('tactics','Tactics & Schemes'),('court','Court Jargon'),('slang','Street & Playground Slang'),('analytics','Advanced Analytics')];CN=dict(CATS)
+def e(t): return re.sub(r'"([^"]*)"','“\\1”',html.escape(t,quote=False).replace("'",'’'))
+T=[]
+for n,l in enumerate((D/'terms.txt').read_text(encoding='utf-8').splitlines(),1):
+    if not l.strip() or l.startswith('#'): continue
+    r=[x.strip() for x in l.split(' | ')]
+    if len(r) not in (5,6) or r[2] not in CN: sys.exit(f'terms.txt line {n}: bad row')
+    T.append(dict(n=r[0],p=r[1],c=r[2],d=r[3],x=r[4],l=r[5] if len(r)>5 else '',id='t-'+re.sub(r'[^a-z0-9]+','-',r[0].lower()).strip('-')))
+T.sort(key=lambda t:re.sub(r'[^a-z0-9 ]','',t['n'].lower().replace('-',' ')))
+if len({t['id'] for t in T})!=len(T): sys.exit('duplicate term')
+s=P.read_text(encoding='utf-8')
+dl=re.search(r'<!-- DICT:LIST:START -->.*?<!-- DICT:LIST:END -->',s,re.S).group(0)
+rows=re.findall(r'href="([^"]+)"><b>(\d+)</b><div><h3>([^<]+)</h3>',dl)
+ic=lambda d:f'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+SAY=ic('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 8.5a5 5 0 0 1 0 7"/>');SAVE=ic('<path d="M6 3h12v18l-6-5-6 5z"/>');SHARE=ic('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/>')
+acts=lambda say=False:'<div class="dl-act">'+(f'<button type="button" data-a="say">{SAY}<span>Hear it</span></button>' if say else '')+f'<button type="button" data-a="save" aria-pressed="false">{SAVE}<span>Save</span></button><button type="button" data-a="share">{SHARE}<span>Share</span></button>'
+by={k:list(g) for k,g in itertools.groupby(T,key=lambda t:t['n'][0].upper())}
+az=''.join(f'<a href="#letter-{c}">{c}</a>' if c in by else f'<span aria-hidden="true">{c}</span>' for c in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')
+lib=''
+for c,ts in by.items():
+    lib+=f'      <h2 class="dl-l" id="letter-{c}">{c}</h2>\n'
+    for t in ts:
+        more=f'<p><a href="{t["l"]}">Read more</a></p>' if t['l'] else ''
+        lib+=f'      <article class="dl-t" id="{t["id"]}" data-id="{t["id"]}" data-n="{e(t["n"])}" data-c="{t["c"]}" data-p="{e(t["p"])}"><div class="hd"><h3>{e(t["n"])}</h3> <span class="dl-pos">{e(t["p"])}</span><span class="cat">{e(CN[t["c"]])}</span></div><div class="bd"><p class="d">{e(t["d"])}</p><p class="dl-ex">“{e(t["x"])}”</p>{more}</div>{acts()}</div></article>\n'
+cnt={k:sum(t['c']==k for t in T) for k,_ in CATS}
+w=next(t for t in T if t['id']=='t-court-vision')
+court='<path d="M0 0H190V170H0zM0 42H76V128H0M76 56a29 29 0 0 1 0 58M0 14H40a71 71 0 0 1 0 142H0M190 58a27 27 0 0 0 0 54"/><circle cx="17" cy="85" r="7"/>'
+x=lambda a,b:f'<path d="M{a-7} {b-7}l14 14M{a+7} {b-7}l-14 14"/>'
+art=f'''<svg class="dl-art" viewBox="0 0 560 330" role="img" aria-label="Hoop Think badge: a basketball drawn as a brain, over play diagrams">
+<defs><radialGradient id="dg"><stop offset=".55" stop-color="#FF5A00" stop-opacity=".75"/><stop offset="1" stop-color="#FF5A00" stop-opacity="0"/></radialGradient><path id="da" d="M191 165a89 89 0 0 1 178 0"/><path id="db" d="M174 165a106 106 0 0 0 212 0"/><marker id="dm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1l7 4-7 4" fill="none" stroke="#FF8A45" stroke-width="2"/></marker></defs>
+<g fill="none" stroke="#C4602A" stroke-width="2"><g transform="translate(8 92) rotate(-6 95 85)">{court}</g><g transform="translate(552 238) rotate(174) rotate(0)">{court}</g></g>
+<g fill="none" stroke="#FF8A45" stroke-width="2.5" stroke-linecap="round"><circle cx="92" cy="62" r="8"/><path d="M98 52q14-22 40-24" marker-end="url(#dm)"/>{x(156,26)}{x(122,136)}<path d="M112 142q-34 6-44 34" marker-end="url(#dm)"/>{x(446,54)}<path d="M514 82q-22-28-52-26" marker-end="url(#dm)"/><circle cx="452" cy="272" r="8"/><path d="M462 268q30-8 38-36" marker-end="url(#dm)"/>{x(112,288)}</g>
+<circle cx="280" cy="165" r="164" fill="url(#dg)"/><circle cx="280" cy="165" r="128" fill="#0C0B0C" stroke="#FF6B1A" stroke-width="3"/><circle cx="280" cy="165" r="121" fill="none" stroke="#fff" stroke-width="3"/>
+<image href="/img/dictionary/brain.png" x="186" y="78" width="188" height="188"/>
+<g font-family="Graduate,Rockwell,serif" fill="#fff" stroke="#fff" text-anchor="middle"><text font-size="27" stroke-width="1.1" letter-spacing="2"><textPath href="#da" startOffset="50%">HOOP THINK</textPath></text><text font-size="15" stroke-width=".4" letter-spacing="2"><textPath href="#db" startOffset="50%">DICTIONARY</textPath></text></g></svg>'''
+main=f'''<main class="dl">
+  <section class="dl-hero">
+    <div class="w">
+      <div class="dl-top">
+        <div>
+          <h1><span>The Hoop Think</span> Dictionary</h1>
+          <p class="dl-sub">Basketball IQ, slang and court intelligence, defined in plain language.</p>
+          <form class="dl-s" id="dl-form" role="search">
+            <div class="dl-box">{ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')}<input id="dl-q" type="search" placeholder="Search a term" aria-label="Search the dictionary" autocomplete="off" enterkeyhint="search"><button class="dl-go" type="submit">Search</button></div>
+            <div class="dl-sug" id="dl-sug" hidden></div>
+          </form>
+          <p class="dl-try"><b>Try:</b> <a href="#t-dime">Dime</a> <a href="#t-ankle-breaker">Ankle Breaker</a> <a href="#t-paint-beast">Paint Beast</a> <a href="#t-court-vision">Court Vision</a> <a href="#t-usage-rate">Usage Rate</a></p>
+        </div>
+        {art}
+      </div>
+      <div class="dl-cards">
+        <div class="dl-card dl-wotd" id="wotd" data-id="{w['id']}">
+          <p class="dl-k">Word of the day</p>
+          <p class="word"><a id="dl-w" href="#{w['id']}">{e(w['n'])}</a></p>
+          <span class="dl-pos" id="dl-wp">{e(w['p'])}</span>
+          <p class="def" id="dl-wd">{e(w['d'])}</p>
+          <p class="dl-ex" id="dl-wx">“{e(w['x'])}”</p>
+          {acts(True)}</div>
+        </div>
+        <div class="dl-side">
+          <div class="dl-card"><p class="dl-k">Latest courses</p>{''.join(f'<a href="{h}">{t}<span>{c}</span></a>' for h,c,t in rows[::-1][:4])}</div>
+          <div class="dl-card"><p class="dl-k">Browse by category</p>{''.join(f'<a href="#library" data-c="{k}">{e(v)}<span>{cnt[k]}</span></a>' for k,v in CATS)}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dl-lib" id="library">
+    <div class="w">
+      <h2>Browse A to Z</h2>
+      <p class="lead">{len(T)} quick definitions. The full lessons are in the <a href="#catalog">course catalog</a>.</p>
+      <div class="dl-f" role="group" aria-label="Filter by category"><button type="button" data-c="all" aria-pressed="true">All</button>{''.join(f'<button type="button" data-c="{k}" aria-pressed="false">{e(v)}</button>' for k,v in CATS)}<button type="button" data-c="saved" aria-pressed="false">Saved</button></div>
+      <nav class="dl-az" aria-label="Jump to a letter">{az}</nav>
+      <p class="dl-n"><span id="dl-n" role="status">{len(T)} terms</span></p>
+      <div class="dl-act"><button type="button" id="dl-clear" hidden>Show all terms</button></div>
+      <div class="dl-none" id="dl-none" hidden><span id="dl-none-t"></span> <a href="#submit">Submit a term</a></div>
+{lib}    </div>
+  </section>
+
+  <section class="dl-band" id="catalog">
+    <div class="w dl-two">
+      <div>
+        <h2>Course catalog</h2>
+<!-- Built by tools/dictionary.py.txt from tools/dictionary/. Add a course row below, then rerun it. -->
+{dl}
+      </div>
+      <div>
+        <h2>Course levels</h2>
+        <ul class="dl-lev"><li><b>100</b>Foundations</li><li><b>200</b>Pick-and-Roll Universe</li><li><b>300</b>Off-Ball Actions</li><li><b>400</b>Offenses, Sets, and Alignments</li><li><b>500</b>Defense: Coverages</li><li><b>600</b>Defense: Schemes</li><li><b>700</b>Transition, Special Situations, and Modern Game</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="dl-band" id="submit">
+    <div class="w dl-two">
+      <div>
+        <h2>Submit a term</h2>
+        <form class="dl-form" id="dl-submit" name="dictionary-term" method="POST" action="/dictionary/" data-netlify="true" netlify-honeypot="company">
+          <input type="hidden" name="form-name" value="dictionary-term">
+          <p class="hide" aria-hidden="true"><label>Leave this blank <input name="company" tabindex="-1" autocomplete="off"></label></p>
+          <label>Term<input name="term" required maxlength="80"></label>
+          <label>What does it mean where you play?<textarea name="meaning" required maxlength="600"></textarea></label>
+          <button type="submit">Send it in</button>
+          <p id="dl-msg" role="status"></p>
+        </form>
+      </div>
+      <div>
+        <h2>Join Hoop Think</h2>
+        <p>The HoopThink Briefing covers the game, the business, the culture and the pipeline.</p>
+        <a class="dl-join" href="/#get">Get the Briefing</a>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+{(D/'page.js').read_text(encoding='utf-8')}</script>'''
+desc=f'Search {len(T)} basketball terms: tactics, court jargon, playground slang and analytics, plus full Hoop Think courses.'
+a=s.index('<main');b=s.index('</main>')+7
+tail=s[b:]
+tail=re.sub(r'^\s*<script>\n.*?</script>','',tail,count=1,flags=re.S)
+s=s[:a]+main+tail
+s=re.sub(r'<style>.*?</style>',lambda m:'<style>\n'+(D/'page.css').read_text(encoding='utf-8')+'</style>',s,count=1,flags=re.S)
+for k,v in (('<title>','</title>'),): s=re.sub(r'<title>.*?</title>','<title>The Hoop Think Dictionary: Basketball Terms, Slang and IQ</title>',s,count=1)
+s=re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*',lambda m:m[1]+desc,s)
+s=re.sub(r'(<meta property="og:title" content=")[^"]*',lambda m:m[1]+'The Hoop Think Dictionary',s)
+s=re.sub(r'(<meta property="og:image" content=")[^"]*',lambda m:m[1]+'https://hoopthink.net/img/dictionary/library-banner.jpg',s)
+P.write_text(s,encoding='utf-8');print(f'dictionary built: {len(T)} terms, {len(rows)} courses')

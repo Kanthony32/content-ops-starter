@@ -24,6 +24,7 @@ site/fonts/big-shoulders-display-latin-800-normal.woff2
 site/fonts/big-shoulders-display-latin-900-normal.woff2
 site/fonts/big-shoulders-text-latin-600-normal.woff2
 site/fonts/big-shoulders-text-latin-700-normal.woff2
+site/fonts/graduate-latin-400-normal.woff2
 site/fonts/source-serif-4-latin-opsz-italic.woff2
 site/fonts/source-serif-4-latin-opsz-normal.woff2
 site/hidalgo-vs-blakes-ii/index.html
@@ -155,6 +156,8 @@ site/img/belt/ncaaw-belt.jpg
 site/img/belt/the-belt-og.jpg
 site/img/cover.jpg
 site/img/dictionary/advantage-banner.jpg
+site/img/dictionary/brain.png
+site/img/dictionary/library-banner.jpg
 site/img/dictionary/pace-banner.jpg
 site/img/dictionary/spacing-banner.jpg
 site/img/drills/drill-index-banner.jpg
@@ -467,6 +470,10 @@ tools/belt/belt.json
 tools/build_tags.py.txt
 tools/check_site.py.txt
 tools/chrome.py.txt
+tools/dictionary.py.txt
+tools/dictionary/page.css
+tools/dictionary/page.js
+tools/dictionary/terms.txt
 tools/live/template.html
 tools/nav.json
 tools/publish_edition.py.txt
