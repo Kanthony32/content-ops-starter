@@ -1,6 +1,6 @@
 {
  "source": "The 24 · HoopThink",
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "tags_page": "https://hoopthink.net/the-24/tags/",
  "programs": {
   "alabama": {
@@ -480,7 +480,17 @@
   },
   "illinois": {
    "name": "Illinois",
-   "NCAAW": [],
+   "NCAAW": [
+    {
+     "date": "2026-12-23",
+     "title": "Illinois Women Win 110-43",
+     "kicker": "NCAAW · Illinois",
+     "url": "https://hoopthink.net/the-24/2026-12-23/#s-illinois-women-win-110-43",
+     "tags": [
+      "Women's Basketball"
+     ]
+    }
+   ],
    "NCAAM": [
     {
      "date": "2026-11-18",
@@ -609,6 +619,15 @@
     }
    ],
    "NCAAM": [
+    {
+     "date": "2026-12-23",
+     "title": "Down Eight at the Half, Kentucky Wins the Second Half 57-24",
+     "kicker": "NCAAM · Lexington, Ky.",
+     "url": "https://hoopthink.net/the-24/2026-12-23/#s-down-eight-at-the-half-kentucky-wins-the-second-half-57-24",
+     "tags": [
+      "Rankings"
+     ]
+    },
     {
      "date": "2026-12-03",
      "title": "Kentucky Climbs Out of 15 to Take Down No. 2",
@@ -1964,6 +1983,15 @@
    ],
    "NCAAM": [
     {
+     "date": "2026-12-23",
+     "title": "Virginia Moves Up Three After Beating UConn at the Garden",
+     "kicker": "NCAAM · Poll check",
+     "url": "https://hoopthink.net/the-24/2026-12-23/#s-virginia-moves-up-three-after-beating-uconn-at-the-garden",
+     "tags": [
+      "Virginia"
+     ]
+    },
+    {
      "date": "2026-12-21",
      "title": "Virginia Leads From the Start, Beats UConn 70-59",
      "kicker": "NCAAM · Madison Square Garden",
@@ -2115,6 +2143,15 @@
    "name": "Virginia",
    "NCAAW": [],
    "NCAAM": [
+    {
+     "date": "2026-12-23",
+     "title": "Virginia Moves Up Three After Beating UConn at the Garden",
+     "kicker": "NCAAM · Poll check",
+     "url": "https://hoopthink.net/the-24/2026-12-23/#s-virginia-moves-up-three-after-beating-uconn-at-the-garden",
+     "tags": [
+      "UConn"
+     ]
+    },
     {
      "date": "2026-12-21",
      "title": "Virginia Leads From the Start, Beats UConn 70-59",

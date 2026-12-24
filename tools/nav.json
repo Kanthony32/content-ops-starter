@@ -84,6 +84,7 @@
       "dek": "The money, structure and strategy shaping college and grassroots sports: revenue sharing, NIL, and how programs are built to pay for it.",
       "powered_by": "Westview Market Intelligence",
       "articles": [
+        "/kiyomi-mcmiller-wcba/",
         "/amended-pcsa-house-vote/",
         "/teamworks-synergy-athlete-record/",
         "/teamworks-synergy-athlete-record/",
@@ -353,6 +354,13 @@
       "img": "/img/dictionary/advantage-banner.jpg",
       "alt": "HoopThink Course 103 graphic: Advantage. Make the defense choose.",
       "label": "Course 103"
+    },
+    "/kiyomi-mcmiller-wcba/": {
+      "title": "Kiyomi McMiller Is a Pro in China. The Questions Traveled With Her.",
+      "dek": "Three weeks after Florida dismissed her, the 20-year-old scored 19 in her debut. The college door is all but shut, and the WNBA draft points to 2028.",
+      "img": "/img/mcmiller/banner.jpg",
+      "alt": "HoopThink graphic: Kiyomi McMiller, pro debut in China. 19 points, 6 of 25 shooting, 81-76 loss.",
+      "label": "Sports Business"
     }
   }
 }

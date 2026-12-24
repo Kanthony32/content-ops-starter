@@ -220,12 +220,19 @@
       "away": "Houston Rockets",
       "home_score": 108,
       "away_score": 106
+    },
+    {
+      "date": "2026-12-22",
+      "home": "Washington Wizards",
+      "away": "Toronto Raptors",
+      "home_score": 109,
+      "away_score": 102
     }
   ],
   "next": {
-    "start": "2026-12-22T19:00:00-05:00",
+    "start": "2026-12-23T19:00:00-05:00",
     "home": "Washington Wizards",
-    "away": "Toronto Raptors"
+    "away": "Cleveland Cavaliers"
   },
   "updated": "2026-11-16"
 }
